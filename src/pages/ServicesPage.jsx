@@ -4,7 +4,7 @@ import { serviceGroups, servicesIntro } from '../data/siteContent'
 
 export default function ServicesPage() {
   return (
-    <main>
+    <main className="page-shell">
       <section className="section-shell reveal">
         <HeroBanner
           image="/images/ijmc/hero-services.jpg"

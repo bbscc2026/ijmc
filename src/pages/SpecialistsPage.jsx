@@ -4,7 +4,7 @@ import { destinationText, specialists } from '../data/siteContent'
 
 export default function SpecialistsPage() {
   return (
-    <main>
+    <main className="page-shell">
       <section className="section-shell reveal">
         <HeroBanner
           image="/images/ijmc/specialist-fatima.jpg"
