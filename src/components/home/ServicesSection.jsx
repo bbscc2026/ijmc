@@ -21,9 +21,9 @@ export default function ServicesSection({ serviceGroups }) {
                 key={group.name}
                 className="stagger-item rounded-[0.85rem] bg-[#37465c] p-8 text-white lg:min-h-[320px]"
               >
-                <p className="text-5xl font-light text-slate-300">/{index + 1}</p>
-                <h3 className="mt-28 font-heading text-5xl leading-[0.95]">{group.name}</h3>
-                <p className="mt-5 max-w-xs text-lg leading-relaxed text-slate-100">
+                <p className="text-4xl font-light text-slate-300">/{index + 1}</p>
+                <h3 className="mt-28 font-heading text-3xl leading-[1.05]">{group.name}</h3>
+                <p className="mt-5 max-w-xs text-[1.05rem] leading-relaxed text-slate-200">
                   {group.description}
                 </p>
               </article>
