@@ -7,7 +7,7 @@ export default function FaqSection({ faqs }) {
         eyebrow="Frequently Asked Questions"
         title="Questions We Get Often"
       />
-      <div className="scroll-stagger grid gap-3">
+      <div className="scroll-stagger grid gap-3 md:grid-cols-2">
         {faqs.map((item) => (
           <details key={item.question} className="faq-card stagger-item" open={item.question === faqs[0].question}>
             <summary>{item.question}</summary>

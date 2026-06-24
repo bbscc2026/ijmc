@@ -40,32 +40,34 @@ export default function PhilosophySection() {
   return (
     <section className="reveal scroll-reveal full-bleed philosophy-section mt-6 sm:mt-8">
       <div className="philosophy-content">
-        <p className="philosophy-badge">WHY CHOOSE US?</p>
-        <h3 className="mx-auto mt-5 max-w-4xl text-center font-heading text-3xl leading-tight text-slate-700 md:mt-6 md:text-6xl">
-          Committed Surgical Team and Modern Surgical Equipment for personalized care.
-        </h3>
-        <p className="mx-auto mt-5 max-w-4xl text-center text-sm leading-relaxed text-slate-600 md:mt-6 md:text-xl">
-          Our surgeons&apos; expertise covers the broad scope of general, vascular and trauma surgery.
-          Our practice is equipped with the latest technology that allows us to perform the most modern
-          treatments.
-        </p>
+        <div className="rounded-[2rem] border border-[#e3d8c8]/80 bg-white/78 p-6 backdrop-blur-sm md:p-10">
+          <p className="philosophy-badge">WHY CHOOSE US?</p>
+          <h3 className="mx-auto mt-5 max-w-4xl text-center font-heading text-3xl leading-tight text-slate-700 md:mt-6 md:text-5xl">
+            Committed Surgical Team and Modern Surgical Equipment for personalized care.
+          </h3>
+          <p className="mx-auto mt-5 max-w-4xl text-center text-sm leading-relaxed text-slate-600 md:mt-6 md:text-lg">
+            Our surgeons&apos; expertise covers the broad scope of general, vascular and trauma surgery.
+            Our practice is equipped with the latest technology that allows us to perform the most modern
+            treatments.
+          </p>
 
-        <div className="scroll-stagger mt-10 grid gap-8 md:mt-16 md:grid-cols-3">
-          {philosophyItems.map((item) => (
-            <article key={item.title} className="philosophy-point stagger-item">
-              <span className="philosophy-icon" aria-hidden="true">{item.icon}</span>
-              <h4 className="text-2xl font-semibold text-slate-700">{item.title}</h4>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">{item.text}</p>
-              <a
-                href="https://ijmc.ae/services"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-block text-sm font-semibold uppercase tracking-wide text-[#1e3a5f] underline decoration-2 underline-offset-4"
-              >
-                know more
-              </a>
-            </article>
-          ))}
+          <div className="scroll-stagger mt-10 grid gap-8 md:mt-12 md:grid-cols-3">
+            {philosophyItems.map((item) => (
+              <article key={item.title} className="philosophy-point stagger-item">
+                <span className="philosophy-icon" aria-hidden="true">{item.icon}</span>
+                <h4 className="text-2xl font-semibold text-slate-700">{item.title}</h4>
+                <p className="mt-3 text-base leading-relaxed text-slate-600">{item.text}</p>
+                <a
+                  href="https://ijmc.ae/services"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-block text-sm font-semibold uppercase tracking-wide text-[#8a6b4c] underline decoration-2 underline-offset-4"
+                >
+                  know more
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
