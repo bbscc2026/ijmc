@@ -7,7 +7,7 @@ export default function HeroBanner({
   heightClass = 'h-[300px] md:h-[420px]',
 }) {
   return (
-    <article className={`relative overflow-hidden rounded-[2.1rem] border border-[#e4d8c8] ${heightClass}`}>
+    <article className={`group relative overflow-hidden rounded-[0.85rem] ${heightClass}`}>
       <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(10,18,32,0.8),rgba(18,28,42,0.5)_58%,rgba(46,33,21,0.3))]" />
       <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-8">
