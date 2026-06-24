@@ -74,51 +74,59 @@ function AnimatedAchievement({ value, label }) {
 
 export default function DoctorIntroSection({ achievements }) {
   return (
-    <section className="section-shell reveal scroll-reveal">
-      <div className="overflow-hidden rounded-[1.9rem] border border-[#e6dccd] bg-[#fdfaf5] p-5 sm:p-8">
-        <p className="inline-flex rounded-full border border-[#8a6b4c]/20 bg-[#8a6b4c]/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6b4c]">
-          Welcome to our IJ Medical Center
-        </p>
-        <h2 className="mt-4 font-heading text-3xl leading-tight text-slate-900 md:text-[3rem]">
-          Meet Dr. Fatima Anjam
-        </h2>
-
-        <div className="mt-6 grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div className="rounded-2xl border border-[#e7ddce] bg-white p-5 sm:p-6">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.13em] text-[#8a6b4c]">
-              Fellowship-Trained Specialists
-            </p>
-
-            <p className="text-base leading-relaxed text-slate-700">
-              We are delighted that you are exploring our comprehensive range of services, including{' '}
-              <strong>dental, aesthetic, and reconstructive treatments</strong>, all delivered by skilled,
-              fellowship-trained specialists in a safe and comfortable environment.
-            </p>
-
-            <p className="mt-4 text-base leading-relaxed text-slate-700">
-              Whether you seek <strong>minimally invasive facial rejuvenation, advanced dental care, or reconstructive procedures</strong>,
-              {' '}we are dedicated to providing a high-quality experience tailored to your individual needs.
-            </p>
-
-            <p className="mt-4 rounded-xl border border-[#e7ddcf] bg-[#fcf8f2] px-4 py-3 text-base font-semibold leading-relaxed text-slate-900">
-              Your journey to a healthier, more radiant you starts here.
-            </p>
+    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#f2f2f2]">
+      <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <div className="mb-6 flex">
+            <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600">
+              Welcome
+            </span>
           </div>
-
-          <div>
-            <div className="doctor-image-frame relative overflow-hidden rounded-[1.8rem] border border-[#e4d8c8] bg-[#ece9e3] p-2 shadow-[0_22px_42px_-34px_rgba(30,23,14,0.42)]">
-              <img
-                src="/images/ijmc/specialist-fatima.jpg"
-                alt="Dr. Fatima Anjam"
-                className="doctor-image-motion h-[360px] w-full object-contain sm:h-[440px] md:h-[520px]"
-              />
-            </div>
-            <p className="doctor-image-caption mt-3 text-sm font-semibold text-slate-700">Meet Dr. Fatima Anjam</p>
-          </div>
+          <h2 className="max-w-2xl font-heading text-4xl leading-[1.05] text-slate-800 md:text-5xl lg:text-6xl">
+            Meet Dr. Fatima Anjam & Our Specialists
+          </h2>
+        </div>
+        <div className="max-w-md lg:pb-2">
+          <p className="text-[1.05rem] leading-relaxed text-slate-600">
+            Delivered by skilled, fellowship-trained specialists in a safe and comfortable environment.
+          </p>
         </div>
       </div>
 
-      <div className="scroll-stagger mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid gap-4 lg:grid-cols-[0.55fr_0.45fr]">
+        <div className="flex flex-col justify-center rounded-[0.85rem] bg-[#e8e9eb] p-8 lg:p-12">
+          <p className="mb-6 text-sm font-bold uppercase tracking-[0.15em] text-slate-500">
+            Fellowship-Trained
+          </p>
+
+          <p className="text-[1.05rem] leading-relaxed text-slate-700">
+            We are delighted that you are exploring our comprehensive range of services, including{' '}
+            <strong>dental, aesthetic, and reconstructive treatments</strong>.
+          </p>
+
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-slate-700">
+            Whether you seek <strong>minimally invasive facial rejuvenation, advanced dental care, or reconstructive procedures</strong>,
+            {' '}we are dedicated to providing a high-quality experience tailored to your individual needs.
+          </p>
+
+          <p className="mt-8 rounded-[0.85rem] bg-[#ffffff] p-6 text-[1.05rem] font-medium leading-relaxed text-slate-800 shadow-sm">
+            Your journey to a healthier, more radiant you starts here.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <div className="relative overflow-hidden rounded-[0.85rem] bg-[#eff1f5] lg:min-h-[400px]">
+            <img
+              src="/images/ijmc/specialist-fatima.jpg"
+              alt="Dr. Fatima Anjam"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          </div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-slate-500 text-center">Meet Dr. Fatima Anjam</p>
+        </div>
+      </div>
+
+      <div className="scroll-stagger mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {achievements.map((item) => (
           <AnimatedAchievement key={item.label} value={item.value} label={item.label} />
         ))}
