@@ -109,7 +109,7 @@ export default function HomePage() {
   }, [])
 
   return (
-    <main ref={pageRef} className="page-shell">
+    <main ref={pageRef} className="page-shell home-shell">
       <HeroSection intro={homeIntro} />
       <AboutSection />
       <DoctorIntroSection achievements={achievements} />

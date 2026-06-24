@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Sora', sans-serif;
-  --font-heading: 'Sora', sans-serif;
+  --font-sans: 'Libre Franklin', sans-serif;
+  --font-heading: 'Libre Franklin', sans-serif;
 }
 
 * {
@@ -19,8 +19,8 @@ body,
 
 body {
   font-family: var(--font-sans);
-  color: #0f172a;
-  background: #f6f2ea;
+  color: #313131;
+  background: #f2f2f2;
 }
 
 .full-bleed {
@@ -31,22 +31,44 @@ body {
 
 .page-shell {
   display: grid;
-  gap: 1.25rem;
-  padding-top: 1.25rem;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.home-shell {
+  gap: 0;
+  padding-top: 0;
+}
+
+.home-shell > .section-shell {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 5rem 0;
+  box-shadow: none;
 }
 
 .section-shell {
-  border: 1px solid #e5dccf;
-  border-radius: 1.75rem;
-  background: #ffffff;
+  border: 1px solid #d2d2d2;
+  border-radius: 0.85rem;
+  background: #f2f2f2;
   padding: 1.4rem;
-  box-shadow: 0 24px 50px -42px rgba(45, 35, 20, 0.28);
+  box-shadow: none;
 }
 
 @media (min-width: 640px) {
   .page-shell {
-    gap: 1.5rem;
-    padding-top: 1.5rem;
+    gap: 1.75rem;
+    padding-top: 1.75rem;
+  }
+
+  .home-shell {
+    gap: 0;
+    padding-top: 0;
+  }
+
+  .home-shell > .section-shell {
+    padding: 7rem 0;
   }
 
   .section-shell {
@@ -56,7 +78,7 @@ body {
 
 .btn-primary {
   border-radius: 999px;
-  background: #1f2a3a;
+  background: #37465c;
   color: #fff;
   padding: 0.72rem 1.5rem;
   font-size: 0.92rem;
@@ -65,27 +87,27 @@ body {
 }
 
 .btn-primary:hover {
-  background: #121c2b;
-  box-shadow: 0 12px 28px -20px rgba(24, 19, 14, 0.55);
+  background: #2e3c51;
+  box-shadow: none;
 }
 
 .btn-secondary {
   border-radius: 999px;
-  border: 1px solid #cfbda8;
+  border: 1px solid #d2d2d2;
   background: #fff;
-  color: #4a3b2b;
+  color: #313131;
   padding: 0.72rem 1.5rem;
   font-size: 0.92rem;
   font-weight: 700;
 }
 
 .btn-secondary:hover {
-  border-color: #8a6b4c;
+  border-color: #616161;
 }
 
 .chip-link {
   border-radius: 999px;
-  border: 1px solid #ddd0be;
+  border: 1px solid #d2d2d2;
   background: #fff;
   padding: 0.5rem 0.95rem;
   color: #334155;
@@ -93,14 +115,14 @@ body {
 }
 
 .chip-link:hover {
-  border-color: #8a6b4c;
-  color: #8a6b4c;
+  border-color: #37465c;
+  color: #37465c;
 }
 
 .contact-card {
   border-radius: 1rem;
-  border: 1px solid #e6dbcb;
-  background: #fcfaf6;
+  border: 1px solid #d2d2d2;
+  background: #eff1f5;
   padding: 0.95rem 1rem;
 }
 
@@ -139,8 +161,8 @@ body {
 
 .faq-card {
   border-radius: 1.05rem;
-  border: 1px solid #e7dece;
-  background: #ffffff;
+  border: 1px solid #d2d2d2;
+  background: #eff1f5;
   padding: 0.95rem 1.05rem;
 }
 
@@ -237,7 +259,7 @@ body {
   width: 100%;
   max-width: 980px;
   margin: 0 auto;
-  padding: 4.5rem 1.25rem;
+  padding: 7rem 1.25rem;
 }
 
 .philosophy-badge {
@@ -307,7 +329,7 @@ body {
   }
 
   .philosophy-content {
-    padding: 3.25rem 1rem;
+    padding: 5rem 1rem;
   }
 
   .philosophy-icon {

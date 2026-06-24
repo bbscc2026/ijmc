@@ -1,27 +1,94 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import SectionTitle from '../SectionTitle'
+import { Navigation } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import 'swiper/css'
+import 'swiper/css/navigation'
 
 export default function SpecialistsSection({ specialists, destinationText }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const total = specialists.length
+  const activeDoctor = specialists[activeIndex] ?? specialists[0]
+  const shortIntro = destinationText.split('. ').slice(0, 2).join('. ').trim()
+  const featuredSnippet = useMemo(
+    () => activeDoctor?.treatments?.slice(0, 2).join(' & ') ?? activeDoctor?.focus ?? '',
+    [activeDoctor],
+  )
+
+  if (!total) return null
+
   return (
-    <section className="section-shell reveal scroll-reveal bg-[#fffdfa]">
-      <SectionTitle
-        eyebrow="Our Specialists"
-        title="Your Destination for Beauty, Health & Healing"
-        text={destinationText}
-      />
-      <div className="scroll-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {specialists.slice(0, 3).map((doctor) => (
-          <article key={doctor.name} className="stagger-item overflow-hidden rounded-[1.6rem] border border-[#e5daca] bg-white shadow-[0_18px_40px_-36px_rgba(35,25,14,0.35)]">
-            <img src={doctor.image} alt={doctor.name} className="parallax-image h-64 w-full scale-110 object-cover" />
-            <div className="p-4">
-              <h3 className="font-heading text-2xl text-slate-900">{doctor.name}</h3>
-              <p className="text-sm font-medium text-[#8a6b4c]">{doctor.focus}</p>
-            </div>
-          </article>
-        ))}
+    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#f2f2f2]">
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div className="max-w-2xl">
+          <p className="text-sm uppercase tracking-[0.12em] text-slate-500">Who Are We</p>
+          <h2 className="mt-2 font-heading text-4xl leading-[0.95] text-slate-800 sm:text-5xl">OUR TEAM</h2>
+          <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-slate-600">
+            {shortIntro}.
+          </p>
+        </div>
+        <div className="hidden items-center gap-3 self-end md:flex">
+          <button
+            type="button"
+            aria-label="Previous specialist"
+            className="team-prev inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#313131] text-xl text-white"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            aria-label="Next specialist"
+            className="team-next inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#313131] text-xl text-white"
+          >
+            →
+          </button>
+        </div>
       </div>
-      <div className="mt-6">
-        <Link to="/specialists" className="btn-secondary rounded-full">View All Doctors</Link>
+
+      <div className="grid gap-4 lg:grid-cols-[0.28fr_0.72fr]">
+        <article className="stagger-item rounded-[0.85rem] bg-[#37465c] p-8 text-white lg:min-h-[480px]">
+          <div className="flex items-start justify-between text-[2rem]">
+            <p className="text-sm uppercase tracking-[0.12em] text-[#d8dde7]">Meet Us</p>
+            <span className="text-3xl text-[#d8dde7]">↗</span>
+          </div>
+          <h3 className="mt-28 font-heading text-4xl leading-[1.02]">We are a team of experts</h3>
+          <p className="mt-5 text-base leading-relaxed text-slate-100">
+            {featuredSnippet}. Our clinic stands at the forefront of dental innovation and
+            patient care, with each treatment designed around your goals.
+          </p>
+          <Link to="/about" className="mt-8 inline-flex rounded-full bg-[#e6e6e6] px-7 py-3 text-lg font-semibold text-[#2f3133]">
+            ABOUT US
+          </Link>
+        </article>
+
+        <Swiper
+          modules={[Navigation]}
+          className="min-w-0 h-full w-full overflow-hidden rounded-[0.85rem]"
+          navigation={{ prevEl: '.team-prev', nextEl: '.team-next' }}
+          loop={total > 1}
+          slidesPerView={1}
+          spaceBetween={16}
+          watchOverflow
+          onSwiper={(swiper) => setActiveIndex(swiper.realIndex)}
+          onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+        >
+          {specialists.map((doctor) => (
+            <SwiperSlide key={doctor.name} className="h-auto">
+              <article className="grid h-full gap-4 lg:grid-cols-[0.64fr_0.36fr]">
+                <div className="relative h-full min-h-[400px] overflow-hidden rounded-[0.85rem] lg:min-h-0">
+                  <img src={doctor.image} alt={doctor.name} className="absolute inset-0 h-full w-full object-cover" />
+                </div>
+                <div className="flex h-full flex-col justify-end rounded-[0.85rem] bg-[#eff1f5] p-8">
+                  <h3 className="font-heading text-4xl leading-[1.05] text-slate-800">{doctor.name}</h3>
+                  <p className="mt-8 text-[1.03rem] leading-relaxed text-slate-600">
+                    {doctor.focus}. Delivering thoughtful treatment planning and patient-focused care
+                    for healthy, confident smiles.
+                  </p>
+                </div>
+              </article>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </section>
   )
