@@ -15,6 +15,7 @@ body,
 #root {
   margin: 0;
   min-height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -36,15 +37,29 @@ body {
 }
 
 .home-shell {
+  display: block;
   gap: 0;
   padding-top: 0;
+}
+
+.flat-shell {
+  display: block;
+  gap: 0;
 }
 
 .home-shell > .section-shell {
   border: 0;
   border-radius: 0;
   background: transparent;
-  padding: 5rem 0;
+  padding: 2.5rem 0;
+  box-shadow: none;
+}
+
+.flat-shell > .section-shell {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 2.5rem 0;
   box-shadow: none;
 }
 
@@ -68,7 +83,11 @@ body {
   }
 
   .home-shell > .section-shell {
-    padding: 7rem 0;
+    padding: 3.5rem 0;
+  }
+
+  .flat-shell > .section-shell {
+    padding: 3.5rem 0;
   }
 
   .section-shell {

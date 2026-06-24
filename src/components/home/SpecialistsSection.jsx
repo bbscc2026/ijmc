@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Navigation } from 'swiper/modules'
+import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import 'swiper/css/navigation'
@@ -62,10 +62,20 @@ export default function SpecialistsSection({ specialists, destinationText }) {
         </article>
 
         <Swiper
-          modules={[Navigation]}
+          modules={[Navigation, Autoplay]}
           className="min-w-0 h-full w-full overflow-hidden rounded-[0.85rem]"
           navigation={{ prevEl: '.team-prev', nextEl: '.team-next' }}
+          autoplay={
+            total > 1
+              ? {
+                  delay: 2800,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }
+              : false
+          }
           loop={total > 1}
+          speed={900}
           slidesPerView={1}
           spaceBetween={16}
           watchOverflow
