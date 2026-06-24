@@ -1,84 +1,82 @@
 const treatmentList = [
-  { name: 'Cosmetic Dentistry', no: '1' },
-  { name: 'Restorative Dentistry', no: '2' },
-  { name: 'Implantology', no: '3' },
-  { name: 'Orthodontics', no: '4' },
+  { name: 'Cosmetic Dentistry', no: '01' },
+  { name: 'Restorative Dentistry', no: '02' },
+  { name: 'Implantology', no: '03' },
+  { name: 'Orthodontics', no: '04' },
 ]
 
 export default function AboutSection() {
   return (
-    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#cbc5c1]">
-      <div className="flex justify-center gap-1.5">
-        <span className="rounded-xl bg-[#b9aea4] px-4 py-2 text-sm font-medium text-slate-700">ABOUT</span>
-        <span className="rounded-xl bg-[#b9aea4] px-4 py-2 text-sm font-medium text-slate-700">CLINIC</span>
+    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#f2f2f2]">
+      <div className="mb-12 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="max-w-3xl">
+          <div className="mb-6 flex gap-2">
+            <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600">
+              About
+            </span>
+            <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600">
+              Clinic
+            </span>
+          </div>
+          <h2 className="font-heading text-4xl leading-[1.05] text-slate-800 md:text-5xl lg:text-6xl">
+            Comprehensive care using advanced technology & a patient-first approach.
+          </h2>
+        </div>
+        <div className="max-w-sm lg:pb-2">
+          <p className="text-lg leading-relaxed text-slate-600">
+            From prevention to complex treatments, we focus on delivering results you can trust in a comfortable, welcoming environment.
+          </p>
+        </div>
       </div>
 
-      <h2 className="mx-auto mt-5 max-w-5xl text-center font-heading text-3xl leading-tight text-slate-900 md:text-6xl">
-        Our clinic offers comprehensive dental care using advanced technology and a patient-first
-        approach. From prevention to complex treatments, we focus on delivering results you can trust.
-      </h2>
-
-      <div className="mt-8 grid gap-4 lg:grid-cols-[0.33fr_0.67fr]">
-        <div className="grid gap-4">
-          <article className="overflow-hidden rounded-[0.85rem]">
-            <img
-              src="/images/ijmc/specialists-cover.webp"
-              alt="Dentist consultation"
-              className="parallax-image h-[350px] w-full object-cover"
-            />
-          </article>
-
-          <article className="rounded-[0.85rem] bg-[#d9d4cf] p-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[0.28fr_0.44fr_0.28fr]">
+        <article className="flex flex-col justify-between rounded-[0.85rem] bg-[#37465c] p-8 text-white lg:min-h-[500px]">
+          <div>
+            <h3 className="font-heading text-4xl">Our Focus</h3>
+            <p className="mt-4 text-[1.05rem] leading-relaxed text-slate-300">
+              Delivering specialized care across multiple disciplines for lasting smiles.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-1">
             {treatmentList.map((item) => (
-              <div key={item.no} className="flex items-center justify-between border-b border-[#a58e7f]/55 py-3">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#b7a79a] text-xs text-white">✚</span>
-                  <p className="text-3xl text-slate-800">{item.name}</p>
-                </div>
-                <span className="text-3xl text-slate-700">{item.no}</span>
+              <div key={item.no} className="flex items-center justify-between border-t border-slate-500/50 py-4">
+                <span className="text-lg font-medium tracking-wide">{item.name}</span>
+                <span className="text-sm font-light text-slate-400">{item.no}</span>
               </div>
             ))}
-          </article>
-        </div>
-
-        <div className="grid gap-4">
-          <article className="grid gap-6 rounded-[0.85rem] bg-[#d9d4cf] p-6 md:grid-cols-2">
-            <div className="text-center">
-              <span className="rounded-xl bg-[#b8c5d7] px-4 py-2 text-sm font-medium text-slate-700">UAE</span>
-              <h3 className="mt-4 text-5xl font-semibold text-[#0f4373]">Sharjah</h3>
-              <p className="mt-3 text-3xl leading-relaxed text-slate-700">
-                Muwaileh Commercial Industrial Zone, Emirate of Sharjah
-              </p>
-            </div>
-            <div className="text-center">
-              <span className="rounded-xl bg-[#b8c5d7] px-4 py-2 text-sm font-medium text-slate-700">UAE</span>
-              <h3 className="mt-4 text-5xl font-semibold text-[#0f4373]">Clinic</h3>
-              <p className="mt-3 text-3xl leading-relaxed text-slate-700">
-                Fellowship-trained specialists with patient-first care and trusted results.
-              </p>
-            </div>
-          </article>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <article className="rounded-[0.85rem] bg-[#062748] p-6">
-              <div className="mt-10 flex justify-center -space-x-3">
-                <img src="/images/ijmc/specialist-fatima.jpg" alt="Specialist" className="h-16 w-16 rounded-full border-2 border-[#062748] object-cover" />
-                <img src="/images/ijmc/specialist-haneen.jpg" alt="Specialist" className="h-16 w-16 rounded-full border-2 border-[#062748] object-cover" />
-                <img src="/images/ijmc/specialist-rawan.webp" alt="Specialist" className="h-16 w-16 rounded-full border-2 border-[#062748] object-cover" />
-              </div>
-              <p className="mt-6 text-center text-3xl leading-relaxed text-slate-200">
-                A multidisciplinary team focused on precision, comfort, and lasting outcomes.
-              </p>
-            </article>
-
-            <article className="overflow-hidden rounded-[0.85rem]">
-              <img
-                src="/images/ijmc/hero-services.jpg"
-                alt="Dental care technology"
-                className="parallax-image h-full min-h-[220px] w-full object-cover"
-              />
-            </article>
           </div>
+        </article>
+
+        <article className="group relative overflow-hidden rounded-[0.85rem] md:min-h-[500px]">
+          <img
+            src="/images/ijmc/specialists-cover.webp"
+            alt="Clinic overview"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-transparent" />
+        </article>
+
+        <div className="flex flex-col gap-4">
+          <article className="flex flex-1 flex-col justify-center rounded-[0.85rem] bg-[#e8e9eb] p-8">
+            <span className="mb-4 w-fit rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-600 shadow-sm">
+              UAE
+            </span>
+            <h3 className="font-heading text-4xl text-slate-800">Sharjah</h3>
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-slate-600">
+              Muwaileh Commercial Industrial Zone, Emirate of Sharjah
+            </p>
+          </article>
+
+          <article className="flex flex-1 flex-col justify-center rounded-[0.85rem] bg-[#eff1f5] p-8">
+            <div className="flex -space-x-3">
+              <img src="/images/ijmc/specialist-fatima.jpg" alt="Team" className="h-14 w-14 rounded-full border-2 border-[#eff1f5] object-cover" />
+              <img src="/images/ijmc/specialist-haneen.jpg" alt="Team" className="h-14 w-14 rounded-full border-2 border-[#eff1f5] object-cover" />
+              <img src="/images/ijmc/specialist-rawan.webp" alt="Team" className="h-14 w-14 rounded-full border-2 border-[#eff1f5] object-cover" />
+            </div>
+            <p className="mt-6 text-lg font-medium leading-relaxed text-slate-800">
+              A multidisciplinary team focused on precision & lasting outcomes.
+            </p>
+          </article>
         </div>
       </div>
     </section>
