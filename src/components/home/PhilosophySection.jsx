@@ -38,7 +38,7 @@ const philosophyItems = [
 
 export default function PhilosophySection() {
   return (
-    <section className="reveal scroll-reveal full-bleed philosophy-section mt-6 sm:mt-8">
+    <section className="reveal scroll-reveal full-bleed philosophy-section">
       <div className="philosophy-content">
         <div className="rounded-[2rem] border border-[#e3d8c8]/80 bg-white/78 p-6 backdrop-blur-sm md:p-10">
           <p className="philosophy-badge">WHY CHOOSE US?</p>

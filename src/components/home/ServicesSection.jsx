@@ -1,41 +1,51 @@
-import SectionTitle from '../SectionTitle'
+import { Link } from 'react-router-dom'
 
 export default function ServicesSection({ serviceGroups }) {
+  const featuredServices = serviceGroups.slice(0, 4)
+
   return (
-    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[linear-gradient(150deg,#fffdf9_0%,#fbf7f0_62%,#f6eee3_100%)]">
-      <SectionTitle
-        eyebrow="Our Services"
-        title="What We Offer"
-        text="All these services are rendered to enable patients enjoy a healthy life style where they feel no hesitation in displaying their beautiful smile."
-      />
-      <div className="scroll-stagger grid gap-5 md:grid-cols-2">
-        {serviceGroups.map((group) => (
-          <article
-            key={group.name}
-            className="stagger-item group overflow-hidden rounded-[1.75rem] border border-[#e4d8c8] bg-white shadow-[0_20px_42px_-34px_rgba(42,31,19,0.35)] transition duration-300 hover:-translate-y-1 hover:border-[#8a6b4c]/40 hover:shadow-[0_28px_52px_-32px_rgba(65,46,29,0.4)]"
+    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#f2f2f2]">
+      <div className="scroll-stagger grid gap-4 lg:grid-cols-4">
+        <article className="stagger-item rounded-[1.1rem] bg-[#f3f3f4] p-6 lg:col-span-2 lg:min-h-[320px]">
+          <p className="text-sm uppercase tracking-[0.12em] text-slate-500">Our Offers</p>
+          <h2 className="mt-3 font-heading text-5xl leading-[0.95] text-slate-800">WHAT WE DO</h2>
+          <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-slate-600">
+            Our team provides personalized care. From cleanings to advanced cosmetic procedures.
+            Contact us!
+          </p>
+        </article>
+
+        {featuredServices.map((group, index) => {
+          return (
+              <article
+                key={group.name}
+                className="stagger-item rounded-[0.85rem] bg-[#37465c] p-8 text-white lg:min-h-[320px]"
+              >
+                <p className="text-5xl font-light text-slate-300">/{index + 1}</p>
+                <h3 className="mt-28 font-heading text-5xl leading-[0.95]">{group.name}</h3>
+                <p className="mt-5 max-w-xs text-lg leading-relaxed text-slate-100">
+                  {group.description}
+                </p>
+              </article>
+          )
+        })}
+
+        <article className="stagger-item relative overflow-hidden rounded-[0.85rem] lg:col-span-2 lg:min-h-[300px]">
+          <img
+            src="/images/ijmc/service-dentistry.webp"
+            alt="Smile care services"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,23,42,0.4),rgba(15,23,42,0.06)_45%,transparent)]" />
+          <Link
+            to="/services"
+            className="absolute bottom-7 left-7 inline-flex rounded-full bg-[#2f3133] px-7 py-3 text-xl font-semibold text-white"
           >
-            <div className="relative overflow-hidden">
-              <img src={group.image} alt={group.name} className="parallax-image h-48 w-full scale-110 object-cover transition duration-500 group-hover:scale-[1.14]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/58 via-slate-900/10 to-transparent" />
-              <p className="absolute left-4 top-4 rounded-full border border-white/45 bg-white/88 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6b4c] backdrop-blur">
-                Specialized Care
-              </p>
-            </div>
-            <div className="p-5">
-              <h3 className="font-heading text-2xl text-slate-900">{group.name}</h3>
-              <p className="mt-2 text-sm text-slate-600">{group.description}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {group.items.slice(0, 3).map((item) => (
-                  <span key={`${group.name}-${item}`} className="rounded-full border border-[#e9dfd1] bg-[#fcfaf6] px-3 py-1 text-xs font-semibold text-slate-600">
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-4 text-sm font-semibold text-[#8a6b4c]">Explore Treatment →</p>
-            </div>
-          </article>
-        ))}
+            VIEW SERVICES
+          </Link>
+        </article>
       </div>
+
     </section>
   )
 }
