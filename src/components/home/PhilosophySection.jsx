@@ -38,37 +38,44 @@ const philosophyItems = [
 
 export default function PhilosophySection() {
   return (
-    <section className="reveal scroll-reveal full-bleed philosophy-section">
-      <div className="philosophy-content">
-        <div className="rounded-[2rem] border border-[#e3d8c8]/80 bg-white/78 p-6 backdrop-blur-sm md:p-10">
-          <p className="philosophy-badge">WHY CHOOSE US?</p>
-          <h3 className="mx-auto mt-5 max-w-4xl text-center font-heading text-3xl leading-tight text-slate-700 md:mt-6 md:text-5xl">
-            Committed Surgical Team and Modern Surgical Equipment for personalized care.
-          </h3>
-          <p className="mx-auto mt-5 max-w-4xl text-center text-sm leading-relaxed text-slate-600 md:mt-6 md:text-lg">
-            Our surgeons&apos; expertise covers the broad scope of general, vascular and trauma surgery.
-            Our practice is equipped with the latest technology that allows us to perform the most modern
-            treatments.
-          </p>
-
-          <div className="scroll-stagger mt-10 grid gap-8 md:mt-12 md:grid-cols-3">
-            {philosophyItems.map((item) => (
-              <article key={item.title} className="philosophy-point stagger-item">
-                <span className="philosophy-icon" aria-hidden="true">{item.icon}</span>
-                <h4 className="text-2xl font-semibold text-slate-700">{item.title}</h4>
-                <p className="mt-3 text-base leading-relaxed text-slate-600">{item.text}</p>
-                <a
-                  href="https://ijmc.ae/services"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 inline-block text-sm font-semibold uppercase tracking-wide text-[#8a6b4c] underline decoration-2 underline-offset-4"
-                >
-                  know more
-                </a>
-              </article>
-            ))}
+    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#e8e9eb]">
+      <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <div className="mb-6 flex">
+            <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600 bg-white">
+              WHY CHOOSE US
+            </span>
           </div>
+          <h2 className="max-w-3xl font-heading text-4xl leading-[1.05] text-slate-800 md:text-5xl lg:text-6xl">
+            Committed Surgical Team and Modern Surgical Equipment.
+          </h2>
         </div>
+        <div className="max-w-md lg:pb-2">
+          <p className="text-[1.05rem] leading-relaxed text-slate-600">
+            Our surgeons&apos; expertise covers the broad scope of general, vascular and trauma surgery.
+            Equipped with the latest technology for modern treatments.
+          </p>
+        </div>
+      </div>
+
+      <div className="scroll-stagger grid gap-4 md:grid-cols-3">
+        {philosophyItems.map((item) => (
+          <article key={item.title} className="philosophy-point stagger-item flex flex-col justify-between rounded-[0.85rem] bg-white p-8 lg:p-10 shadow-sm border border-slate-100 lg:min-h-[380px]">
+            <div>
+              <span className="philosophy-icon mb-6 block text-[#37465c]" aria-hidden="true">{item.icon}</span>
+              <h4 className="text-3xl font-heading leading-[1.1] text-slate-800">{item.title}</h4>
+              <p className="mt-4 text-[1.05rem] leading-relaxed text-slate-600">{item.text}</p>
+            </div>
+            <a
+              href="https://ijmc.ae/services"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex font-bold uppercase tracking-[0.15em] text-xs text-[#37465c] hover:text-slate-900 transition-colors"
+            >
+              know more <span className="ml-2">→</span>
+            </a>
+          </article>
+        ))}
       </div>
     </section>
   )

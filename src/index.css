@@ -218,72 +218,23 @@ body {
 .philosophy-section {
   position: relative;
   overflow: hidden;
-  border-color: #e2d8ca;
-  border-radius: 0;
-  background:
-    linear-gradient(180deg, rgba(235, 226, 210, 0.78) 0%, rgba(227, 214, 194, 0.7) 100%),
-    url('/images/ijmc/why-choose-bg.png') center/cover no-repeat;
-  min-height: 560px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.philosophy-section::before,
-.philosophy-section::after {
-  content: '';
-  position: absolute;
-  inset: -10%;
-  pointer-events: none;
-}
-
-.philosophy-section::before {
-  background:
-    radial-gradient(ellipse at 7% 22%, rgba(0, 0, 0, 0.26) 0%, rgba(0, 0, 0, 0.14) 16%, transparent 38%),
-    radial-gradient(ellipse at 18% 56%, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.1) 15%, transparent 35%),
-    radial-gradient(ellipse at 77% 11%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 24%, transparent 48%);
-  filter: blur(10px);
-  opacity: 0.62;
-}
-
-.philosophy-section::after {
-  background-image:
-    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.14) 43%, transparent 68%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 7px);
-  opacity: 0.3;
+  border-radius: 0.85rem;
 }
 
 .philosophy-content {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 7rem 1.25rem;
-}
-
-.philosophy-badge {
-  margin: 0 auto;
-  width: fit-content;
-  border-radius: 9999px;
-  background: #876545;
-  color: #fff;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.45rem 1.25rem;
 }
 
 .philosophy-point {
-  text-align: center;
   color: #475569;
 }
 
 .philosophy-icon {
   display: inline-flex;
-  width: 46px;
-  height: 46px;
-  color: #4f6478;
+  width: 42px;
+  height: 42px;
 }
 
 .philosophy-icon svg {
@@ -329,7 +280,7 @@ body {
   }
 
   .philosophy-content {
-    padding: 5rem 1rem;
+    padding: 0;
   }
 
   .philosophy-icon {
