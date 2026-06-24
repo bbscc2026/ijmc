@@ -22,7 +22,7 @@ export default function SpecialistsSection({ specialists, destinationText }) {
       <div className="mb-6 flex items-start justify-between gap-4">
         <div className="max-w-2xl">
           <p className="text-sm uppercase tracking-[0.12em] text-slate-500">Who Are We</p>
-          <h2 className="mt-2 font-heading text-4xl leading-[0.95] text-slate-800 sm:text-5xl">OUR TEAM</h2>
+          <h2 className="mt-2 font-heading text-3xl leading-[1] text-slate-800 sm:text-5xl">OUR TEAM</h2>
           <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-slate-600">
             {shortIntro}.
           </p>
@@ -46,12 +46,12 @@ export default function SpecialistsSection({ specialists, destinationText }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.28fr_0.72fr]">
-        <article className="stagger-item rounded-[0.85rem] bg-[#37465c] p-8 text-white lg:min-h-[480px]">
+        <article className="stagger-item rounded-[0.85rem] bg-[#37465c] p-6 text-white sm:p-8 lg:min-h-[480px]">
           <div className="flex items-start justify-between text-[2rem]">
             <p className="text-sm uppercase tracking-[0.12em] text-[#d8dde7]">Meet Us</p>
             <span className="text-3xl text-[#d8dde7]">↗</span>
           </div>
-          <h3 className="mt-28 font-heading text-4xl leading-[1.02]">We are a team of experts</h3>
+          <h3 className="mt-14 font-heading text-3xl leading-[1.05] sm:mt-20 sm:text-4xl lg:mt-28">We are a team of experts</h3>
           <p className="mt-5 text-base leading-relaxed text-slate-100">
             {featuredSnippet}. Our clinic stands at the forefront of dental innovation and
             patient care, with each treatment designed around your goals.
@@ -85,12 +85,12 @@ export default function SpecialistsSection({ specialists, destinationText }) {
           {specialists.map((doctor) => (
             <SwiperSlide key={doctor.name} className="h-auto">
               <article className="grid h-full gap-4 lg:grid-cols-[0.64fr_0.36fr]">
-                <div className="relative h-full min-h-[400px] overflow-hidden rounded-[0.85rem] lg:min-h-0">
+                <div className="relative h-full min-h-[320px] overflow-hidden rounded-[0.85rem] sm:min-h-[400px] lg:min-h-0">
                   <img src={doctor.image} alt={doctor.name} className="absolute inset-0 h-full w-full object-cover" />
                 </div>
-                <div className="flex h-full flex-col justify-end rounded-[0.85rem] bg-[#eff1f5] p-8">
-                  <h3 className="font-heading text-4xl leading-[1.05] text-slate-800">{doctor.name}</h3>
-                  <p className="mt-8 text-[1.03rem] leading-relaxed text-slate-600">
+                <div className="flex h-full flex-col justify-end rounded-[0.85rem] bg-[#eff1f5] p-6 sm:p-8">
+                  <h3 className="font-heading text-3xl leading-[1.08] text-slate-800 sm:text-4xl">{doctor.name}</h3>
+                  <p className="mt-5 text-base leading-relaxed text-slate-600 sm:mt-8 sm:text-[1.03rem]">
                     {doctor.focus}. Delivering thoughtful treatment planning and patient-focused care
                     for healthy, confident smiles.
                   </p>

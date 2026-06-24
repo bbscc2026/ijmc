@@ -75,14 +75,14 @@ function AnimatedAchievement({ value, label }) {
 export default function DoctorIntroSection({ achievements }) {
   return (
     <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#f2f2f2]">
-      <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="mb-6 flex">
             <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600">
               Welcome
             </span>
           </div>
-          <h2 className="max-w-2xl font-heading text-4xl leading-[1.05] text-slate-800 md:text-5xl lg:text-6xl">
+          <h2 className="max-w-2xl font-heading text-3xl leading-[1.08] text-slate-800 sm:text-4xl md:text-5xl lg:text-6xl">
             Meet Dr. Fatima Anjam & Our Specialists
           </h2>
         </div>
@@ -94,7 +94,7 @@ export default function DoctorIntroSection({ achievements }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.55fr_0.45fr]">
-        <div className="flex flex-col justify-center rounded-[0.85rem] bg-[#e8e9eb] p-8 lg:p-12">
+        <div className="flex flex-col justify-center rounded-[0.85rem] bg-[#e8e9eb] p-6 sm:p-8 lg:p-12">
           <p className="mb-6 text-sm font-bold uppercase tracking-[0.15em] text-slate-500">
             Fellowship-Trained
           </p>
@@ -109,13 +109,13 @@ export default function DoctorIntroSection({ achievements }) {
             {' '}we are dedicated to providing a high-quality experience tailored to your individual needs.
           </p>
 
-          <p className="mt-8 rounded-[0.85rem] bg-[#ffffff] p-6 text-[1.05rem] font-medium leading-relaxed text-slate-800 shadow-sm">
+          <p className="mt-6 rounded-[0.85rem] bg-[#ffffff] p-5 text-base font-medium leading-relaxed text-slate-800 shadow-sm sm:mt-8 sm:p-6 sm:text-[1.05rem]">
             Your journey to a healthier, more radiant you starts here.
           </p>
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="relative overflow-hidden rounded-[0.85rem] bg-[#eff1f5] lg:min-h-[400px]">
+          <div className="relative min-h-[340px] overflow-hidden rounded-[0.85rem] bg-[#eff1f5] sm:min-h-[430px] lg:min-h-[460px]">
             <img
               src="/images/ijmc/specialist-fatima.jpg"
               alt="Dr. Fatima Anjam"

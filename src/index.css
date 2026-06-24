@@ -25,9 +25,9 @@ body {
 }
 
 .full-bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
+  width: calc(100% + 2rem);
+  margin-left: -1rem;
+  margin-right: -1rem;
 }
 
 .page-shell {
@@ -72,6 +72,12 @@ body {
 }
 
 @media (min-width: 640px) {
+  .full-bleed {
+    width: calc(100% + 3rem);
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+  }
+
   .page-shell {
     gap: 1.75rem;
     padding-top: 1.75rem;
@@ -92,6 +98,14 @@ body {
 
   .section-shell {
     padding: 2.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .full-bleed {
+    width: calc(100% + 4rem);
+    margin-left: -2rem;
+    margin-right: -2rem;
   }
 }
 

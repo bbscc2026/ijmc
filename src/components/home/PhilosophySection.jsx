@@ -39,14 +39,14 @@ const philosophyItems = [
 export default function PhilosophySection() {
   return (
     <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#e8e9eb]">
-      <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="mb-6 flex">
             <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600 bg-white">
               WHY CHOOSE US
             </span>
           </div>
-          <h2 className="max-w-3xl font-heading text-4xl leading-[1.05] text-slate-800 md:text-5xl lg:text-6xl">
+          <h2 className="max-w-3xl font-heading text-3xl leading-[1.08] text-slate-800 sm:text-4xl md:text-5xl lg:text-6xl">
             Committed Surgical Team and Modern Surgical Equipment.
           </h2>
         </div>
@@ -60,10 +60,10 @@ export default function PhilosophySection() {
 
       <div className="scroll-stagger grid gap-4 md:grid-cols-3">
         {philosophyItems.map((item) => (
-          <article key={item.title} className="philosophy-point stagger-item flex flex-col justify-between rounded-[0.85rem] bg-white p-8 lg:p-10 shadow-sm border border-slate-100 lg:min-h-[380px]">
+          <article key={item.title} className="philosophy-point stagger-item flex flex-col justify-between rounded-[0.85rem] bg-white p-6 shadow-sm border border-slate-100 sm:p-8 lg:min-h-[380px] lg:p-10">
             <div>
               <span className="philosophy-icon mb-6 block text-[#37465c]" aria-hidden="true">{item.icon}</span>
-              <h4 className="text-3xl font-heading leading-[1.1] text-slate-800">{item.title}</h4>
+              <h4 className="text-2xl font-heading leading-[1.12] text-slate-800 sm:text-3xl">{item.title}</h4>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-slate-600">{item.text}</p>
             </div>
             <a
