@@ -283,6 +283,20 @@ body {
 }
 
 @media (max-width: 768px) {
+  .page-shell {
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  .home-shell {
+    padding-top: 0;
+  }
+
+  .home-shell > .section-shell,
+  .flat-shell > .section-shell {
+    padding: 1.75rem 0;
+  }
+
   .section-shell {
     border-radius: 1.25rem;
     padding: 1.05rem;

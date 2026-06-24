@@ -6,7 +6,7 @@ export default function HeroSection({ intro }) {
       <img
         src="/images/ijmc/hero-services.jpg"
         alt="IJMC services and dental care"
-        className="hero-media h-[660px] w-full object-cover md:h-[780px]"
+        className="hero-media h-[560px] w-full object-cover sm:h-[640px] md:h-[780px]"
       />
       <div className="absolute inset-0 bg-[linear-gradient(118deg,rgba(8,12,20,0.84),rgba(18,26,38,0.52)_56%,rgba(32,24,16,0.24))]" />
       <div className="absolute inset-0 flex items-end md:items-center">

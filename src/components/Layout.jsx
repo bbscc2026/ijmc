@@ -73,9 +73,9 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-[#f2f2f2] text-slate-900">
-      <header className="absolute left-0 top-0 z-50 w-full">
+      <header className="sticky left-0 top-0 z-50 w-full bg-[#f2f2f2]/95 py-2 backdrop-blur md:absolute md:bg-transparent md:py-0 md:backdrop-blur-none">
         <div className="mx-auto max-w-7xl px-3 pt-0 sm:px-6 sm:pt-0 lg:px-8">
-          <div className="rounded-[0.85rem] border border-[#d2d2d2] bg-[#f2f2f2]/96 px-3 py-3 backdrop-blur lg:px-6">
+          <div className="rounded-[0.85rem] border border-[#d2d2d2] bg-[#f2f2f2]/96 px-3 py-2 shadow-[0_16px_34px_-30px_rgba(15,23,42,0.45)] backdrop-blur md:py-3 md:shadow-none lg:px-6">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <NavLink to="/" className="flex items-center">
                 <img src="/images/ijmc/logo-ijmc.png" alt="IJ Medical Center logo" className="h-10 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[180px]" />
