@@ -28,15 +28,15 @@ export default function Layout() {
   }, [isDrawerOpen])
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[#f6f2ea] text-slate-900">
       <header className="absolute left-0 top-0 z-50 w-full">
         <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8">
-          <div className="rounded-2xl border border-slate-200/70 bg-white/92 px-3 py-3 shadow-[0_14px_35px_-30px_rgba(15,23,42,0.55)] backdrop-blur lg:px-6">
+          <div className="rounded-[1.6rem] border border-[#e5dccf] bg-white/92 px-3 py-3 shadow-[0_18px_36px_-30px_rgba(34,24,14,0.42)] backdrop-blur lg:px-6">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <NavLink to="/" className="flex items-center">
                 <img src="/images/ijmc/logo-ijmc.png" alt="IJ Medical Center logo" className="h-10 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[180px]" />
               </NavLink>
-              <nav className="hidden items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 text-sm font-semibold md:flex">
+              <nav className="hidden items-center gap-1 rounded-xl border border-[#e7ddce] bg-[#f7f2e9] p-1 text-sm font-semibold md:flex">
                 {links.map((link) => (
                   <NavLink key={link.to} to={link.to} className={navClass} end={link.to === '/'}>
                     {link.label}
@@ -123,7 +123,7 @@ export default function Layout() {
 
         <Outlet />
 
-        <footer className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_14px_35px_-30px_rgba(15,23,42,0.45)] sm:mt-16 sm:p-8">
+        <footer className="mt-10 rounded-[1.7rem] border border-[#e5dccf] bg-white p-5 shadow-[0_20px_40px_-34px_rgba(32,24,15,0.35)] sm:mt-16 sm:p-8">
           <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
             <div>
               <div className="mb-4 flex items-center">

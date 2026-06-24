@@ -20,7 +20,7 @@ body,
 body {
   font-family: var(--font-sans);
   color: #0f172a;
-  background: #eef2f7;
+  background: #f6f2ea;
 }
 
 .full-bleed {
@@ -29,19 +29,28 @@ body {
   margin-right: calc(50% - 50vw);
 }
 
+.page-shell {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+}
+
 .section-shell {
-  margin-top: 1.25rem;
-  border: 1px solid #d9e2ec;
-  border-radius: 1.25rem;
+  border: 1px solid #e5dccf;
+  border-radius: 1.75rem;
   background: #ffffff;
-  padding: 1.25rem;
-  box-shadow: 0 20px 40px -38px rgba(15, 23, 42, 0.35);
+  padding: 1.4rem;
+  box-shadow: 0 24px 50px -42px rgba(45, 35, 20, 0.28);
 }
 
 @media (min-width: 640px) {
+  .page-shell {
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+  }
+
   .section-shell {
-    margin-top: 1.5rem;
-    padding: 2rem;
+    padding: 2.15rem;
   }
 }
 
@@ -75,24 +84,24 @@ body {
 }
 
 .chip-link {
-  border-radius: 0.6rem;
-  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  border: 1px solid #ddd0be;
   background: #fff;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 0.95rem;
   color: #334155;
   transition: border-color 170ms ease, color 170ms ease;
 }
 
 .chip-link:hover {
-  border-color: #1e3a5f;
-  color: #1e3a5f;
+  border-color: #8a6b4c;
+  color: #8a6b4c;
 }
 
 .contact-card {
-  border-radius: 0.9rem;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  padding: 0.85rem 0.95rem;
+  border-radius: 1rem;
+  border: 1px solid #e6dbcb;
+  background: #fcfaf6;
+  padding: 0.95rem 1rem;
 }
 
 .reveal {
@@ -129,10 +138,10 @@ body {
 }
 
 .faq-card {
-  border-radius: 0.85rem;
-  border: 1px solid #e2e8f0;
+  border-radius: 1.05rem;
+  border: 1px solid #e7dece;
   background: #ffffff;
-  padding: 0.85rem 1rem;
+  padding: 0.95rem 1.05rem;
 }
 
 .faq-card summary {
@@ -190,8 +199,8 @@ body {
   border-color: #e2d8ca;
   border-radius: 0;
   background:
-    radial-gradient(1200px 360px at 65% 42%, rgba(255, 255, 255, 0.36), transparent 62%),
-    linear-gradient(180deg, #e7dcc9 0%, #e3d6c2 100%);
+    linear-gradient(180deg, rgba(235, 226, 210, 0.78) 0%, rgba(227, 214, 194, 0.7) 100%),
+    url('/images/ijmc/why-choose-bg.png') center/cover no-repeat;
   min-height: 560px;
   display: flex;
   align-items: center;
@@ -269,9 +278,8 @@ body {
 
 @media (max-width: 768px) {
   .section-shell {
-    margin-top: 1rem;
-    border-radius: 1rem;
-    padding: 1rem;
+    border-radius: 1.25rem;
+    padding: 1.05rem;
   }
 
   .btn-primary,

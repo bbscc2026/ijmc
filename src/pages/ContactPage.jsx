@@ -4,7 +4,7 @@ import { contactInfo, socialLinks } from '../data/siteContent'
 
 export default function ContactPage() {
   return (
-    <main>
+    <main className="page-shell">
       <section className="section-shell reveal grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <SectionTitle
