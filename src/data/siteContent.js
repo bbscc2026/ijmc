@@ -189,7 +189,7 @@ export const treatmentHighlights = [
 export const whyChooseItems = [
   {
     title: 'Committed Surgical Team',
-    text: 'Our surgeons’ expertise covers the broad scope of general, vascular and trauma surgery.',
+    text: "Our surgeons' expertise covers the broad scope of general, vascular and trauma surgery.",
   },
   {
     title: 'Modern Surgical Equipment',
@@ -197,7 +197,7 @@ export const whyChooseItems = [
   },
   {
     title: 'Most Popular Procedures',
-    text: 'We approach dental aesthetics with precision and artistic vision to reveal each patient’s unique beauty.',
+    text: "We approach dental aesthetics with precision and artistic vision to reveal each patient's unique beauty.",
   },
   {
     title: 'Patient-Focused Care',

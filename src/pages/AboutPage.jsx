@@ -5,9 +5,9 @@ import { achievements } from '../data/siteContent'
 export default function AboutPage() {
   return (
     <main className="page-shell flat-shell">
-      <section className="section-shell reveal overflow-hidden bg-[#f2f2f2]">
+      <section className="section-shell reveal overflow-hidden bg-transparent">
         <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="rounded-[0.85rem] bg-[#e8e9eb] p-6 lg:p-8">
+          <div className="surface-panel rounded-[0.85rem] p-6 lg:p-8">
             <SectionTitle
               eyebrow="Meet Dr. Fatima Anjam"
               title="Your Journey to a Healthier, More Radiant You Starts Here"
@@ -20,7 +20,7 @@ export default function AboutPage() {
             </p>
           </div>
           <HeroBanner
-            image="/images/ijmc/specialist-fatima.jpg"
+            image="/images/ijmc/ai-consultation-scene.png"
             alt="Dr. Fatima Anjam"
             eyebrow="About IJMC"
             title="Trusted Specialists, Personalized Care"
@@ -29,17 +29,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-shell reveal overflow-hidden bg-[#f2f2f2]">
-        <div className="rounded-[0.85rem] bg-[#e8e9eb] p-6 lg:p-8">
+      <section className="section-shell reveal overflow-hidden bg-transparent">
+        <div className="surface-panel rounded-[0.85rem] p-6 lg:p-8">
           <SectionTitle
             eyebrow="What Have We Achieved"
             title="Results Built on Experience and Trust"
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {achievements.map((item) => (
-              <article key={item.label} className="rounded-[0.85rem] border border-slate-100 bg-white p-5">
+              <article key={item.label} className="interactive-lift rounded-[0.85rem] border border-[#d8ddcd] bg-white p-5">
                 <img src={item.image} alt={item.label} className="h-14 w-14 object-contain" />
-                <p className="mt-4 font-heading text-5xl text-slate-900">{item.value}</p>
+                <p className="mt-4 font-heading text-5xl text-[#20241d]">{item.value}</p>
                 <p className="text-xs uppercase tracking-[0.14em] text-slate-500">{item.label}</p>
               </article>
             ))}

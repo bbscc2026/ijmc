@@ -63,8 +63,8 @@ function AnimatedAchievement({ value, label }) {
   }, [endValue])
 
   return (
-    <article ref={statRef} className="achievement-counter stagger-item rounded-2xl border border-[#e8ddce] bg-white p-3">
-      <p className="font-heading text-3xl text-slate-900">
+    <article ref={statRef} className="achievement-counter stagger-item rounded-[0.85rem] border border-[#d8ddcd] bg-white p-4">
+      <p className="font-heading text-3xl text-[#20241d]">
         {count.toLocaleString()}{suffix}
       </p>
       <p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
@@ -74,15 +74,15 @@ function AnimatedAchievement({ value, label }) {
 
 export default function DoctorIntroSection({ achievements }) {
   return (
-    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#f2f2f2]">
+    <section className="section-shell reveal scroll-reveal overflow-hidden bg-transparent">
       <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="mb-6 flex">
-            <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600">
+            <span className="rounded-full border border-[#d8ddcd] bg-white/70 px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">
               Welcome
             </span>
           </div>
-          <h2 className="max-w-2xl font-heading text-3xl leading-[1.08] text-slate-800 sm:text-4xl md:text-5xl lg:text-6xl">
+          <h2 className="max-w-2xl font-heading text-3xl leading-[1.08] text-[#20241d] sm:text-4xl md:text-5xl lg:text-6xl">
             Meet Dr. Fatima Anjam & Our Specialists
           </h2>
         </div>
@@ -94,8 +94,8 @@ export default function DoctorIntroSection({ achievements }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.55fr_0.45fr]">
-        <div className="flex flex-col justify-center rounded-[0.85rem] bg-[#e8e9eb] p-6 sm:p-8 lg:p-12">
-          <p className="mb-6 text-sm font-bold uppercase tracking-[0.15em] text-slate-500">
+        <div className="surface-panel flex flex-col justify-center rounded-[0.85rem] p-6 sm:p-8 lg:p-12">
+          <p className="mb-6 text-sm font-bold uppercase tracking-[0.15em] text-[#5d634a]">
             Fellowship-Trained
           </p>
 
@@ -109,20 +109,21 @@ export default function DoctorIntroSection({ achievements }) {
             {' '}we are dedicated to providing a high-quality experience tailored to your individual needs.
           </p>
 
-          <p className="mt-6 rounded-[0.85rem] bg-[#ffffff] p-5 text-base font-medium leading-relaxed text-slate-800 shadow-sm sm:mt-8 sm:p-6 sm:text-[1.05rem]">
+          <p className="mt-6 rounded-[0.85rem] border border-[#d8ddcd] bg-[#f7f8f3] p-5 text-base font-medium leading-relaxed text-[#20241d] shadow-sm sm:mt-8 sm:p-6 sm:text-[1.05rem]">
             Your journey to a healthier, more radiant you starts here.
           </p>
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="relative min-h-[340px] overflow-hidden rounded-[0.85rem] bg-[#eff1f5] sm:min-h-[430px] lg:min-h-[460px]">
+          <div className="interactive-lift relative min-h-[340px] overflow-hidden rounded-[0.85rem] bg-[#f1f3ea] sm:min-h-[430px] lg:min-h-[460px]">
             <img
               src="/images/ijmc/specialist-fatima.jpg"
               alt="Dr. Fatima Anjam"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
             />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(32,36,29,0.24))]" />
           </div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-slate-500 text-center">Meet Dr. Fatima Anjam</p>
+          <p className="text-center text-sm font-semibold uppercase tracking-wider text-[#5d634a]">Meet Dr. Fatima Anjam</p>
         </div>
       </div>
 

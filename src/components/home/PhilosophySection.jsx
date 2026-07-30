@@ -38,15 +38,15 @@ const philosophyItems = [
 
 export default function PhilosophySection() {
   return (
-    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#e8e9eb]">
+    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#eef0e6]">
       <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="mb-6 flex">
-            <span className="rounded-full border border-[#d2d2d2] px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-600 bg-white">
+            <span className="rounded-full border border-[#d8ddcd] bg-white px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">
               WHY CHOOSE US
             </span>
           </div>
-          <h2 className="max-w-3xl font-heading text-3xl leading-[1.08] text-slate-800 sm:text-4xl md:text-5xl lg:text-6xl">
+          <h2 className="max-w-3xl font-heading text-3xl leading-[1.08] text-[#20241d] sm:text-4xl md:text-5xl lg:text-6xl">
             Committed Surgical Team and Modern Surgical Equipment.
           </h2>
         </div>
@@ -60,19 +60,19 @@ export default function PhilosophySection() {
 
       <div className="scroll-stagger grid gap-4 md:grid-cols-3">
         {philosophyItems.map((item) => (
-          <article key={item.title} className="philosophy-point stagger-item flex flex-col justify-between rounded-[0.85rem] bg-white p-6 shadow-sm border border-slate-100 sm:p-8 lg:min-h-[380px] lg:p-10">
+          <article key={item.title} className="philosophy-point stagger-item interactive-lift flex flex-col justify-between rounded-[0.85rem] border border-[#d8ddcd] bg-white p-6 shadow-sm sm:p-8 lg:min-h-[380px] lg:p-10">
             <div>
-              <span className="philosophy-icon mb-6 block text-[#37465c]" aria-hidden="true">{item.icon}</span>
-              <h4 className="text-2xl font-heading leading-[1.12] text-slate-800 sm:text-3xl">{item.title}</h4>
+              <span className="philosophy-icon mb-6 block text-[#8d9271]" aria-hidden="true">{item.icon}</span>
+              <h4 className="font-heading text-2xl leading-[1.12] text-[#20241d] sm:text-3xl">{item.title}</h4>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-slate-600">{item.text}</p>
             </div>
             <a
               href="https://ijmc.ae/services"
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex font-bold uppercase tracking-[0.15em] text-xs text-[#37465c] hover:text-slate-900 transition-colors"
+              className="mt-8 inline-flex text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a] transition-colors hover:text-[#20241d]"
             >
-              know more <span className="ml-2">→</span>
+              know more <span className="ml-2">&rarr;</span>
             </a>
           </article>
         ))}

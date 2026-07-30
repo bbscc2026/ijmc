@@ -5,9 +5,9 @@ import { contactInfo, socialLinks } from '../data/siteContent'
 export default function ContactPage() {
   return (
     <main className="page-shell flat-shell">
-      <section className="section-shell reveal overflow-hidden bg-[#f2f2f2]">
+      <section className="section-shell reveal overflow-hidden bg-transparent">
         <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="rounded-[0.85rem] bg-[#e8e9eb] p-6 lg:p-8">
+          <div className="surface-panel rounded-[0.85rem] p-6 lg:p-8">
             <SectionTitle
               eyebrow="Contact Us"
               title="Book Consultation"
@@ -25,16 +25,16 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="rounded-[0.85rem] border border-slate-100 bg-white p-6">
+          <div className="surface-panel rounded-[0.85rem] p-6">
             <HeroBanner
-              image="/images/ijmc/hero-services.jpg"
+              image="/images/ijmc/ai-reception-lounge.png"
               alt="IJMC clinic"
               eyebrow="Contact IJMC"
               title="Book Your Consultation Today"
               subtitle="Speak with our team and get personalized recommendations for your care goals."
               heightClass="h-64"
             />
-            <h2 className="mt-6 font-heading text-3xl text-slate-900">Follow IJMC</h2>
+            <h2 className="mt-6 font-heading text-3xl text-[#20241d]">Follow IJMC</h2>
             <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
               {socialLinks.map((social) => (
                 <a key={social.name} href={social.href} className="chip-link" target="_blank" rel="noreferrer">
