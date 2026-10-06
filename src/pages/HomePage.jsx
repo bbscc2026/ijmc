@@ -1,31 +1,24 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AboutSection from '../components/home/AboutSection'
-import AchievementsSection from '../components/home/AchievementsSection'
 import ContactCtaSection from '../components/home/ContactCtaSection'
 import DoctorIntroSection from '../components/home/DoctorIntroSection'
 import FaqSection from '../components/home/FaqSection'
 import HeroSection from '../components/home/HeroSection'
 import PhilosophySection from '../components/home/PhilosophySection'
+import ResultsPreviewSection from '../components/home/ResultsPreviewSection'
 import ServicesSection from '../components/home/ServicesSection'
-import SpecialistsSection from '../components/home/SpecialistsSection'
 import TestimonialsSection from '../components/home/TestimonialsSection'
-import {
-  achievements,
-  achievementsIntro,
-  destinationText,
-  faqs,
-  homeIntro,
-  serviceGroups,
-  specialists,
-  testimonials,
-  treatmentHighlights,
-} from '../data/siteContent'
+import usePageTitle from '../hooks/usePageTitle'
+
+// The team carousel (Swiper) sits below the fold, so it loads separately.
+const SpecialistsSection = lazy(() => import('../components/home/SpecialistsSection'))
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function HomePage() {
+  usePageTitle(undefined)
   const pageRef = useRef(null)
 
   useEffect(() => {
@@ -110,15 +103,17 @@ export default function HomePage() {
 
   return (
     <main ref={pageRef} className="page-shell home-shell">
-      <HeroSection intro={homeIntro} />
+      <HeroSection />
+      <ServicesSection />
       <AboutSection />
-      <DoctorIntroSection achievements={achievements} />
+      <DoctorIntroSection />
       <PhilosophySection />
-      <AchievementsSection achievementsIntro={achievementsIntro} treatmentHighlights={treatmentHighlights} />
-      <ServicesSection serviceGroups={serviceGroups} />
-      <SpecialistsSection specialists={specialists} destinationText={destinationText} />
-      <TestimonialsSection testimonials={testimonials} />
-      <FaqSection faqs={faqs} />
+      <ResultsPreviewSection />
+      <Suspense fallback={<div className="min-h-[480px]" />}>
+        <SpecialistsSection />
+      </Suspense>
+      <TestimonialsSection />
+      <FaqSection />
       <ContactCtaSection />
     </main>
   )

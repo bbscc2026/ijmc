@@ -1,4 +1,5 @@
 export const contactInfo = {
+  mapUrl: 'https://maps.google.com/?q=IJ+Medical+Center+Muwaileh+Sharjah',
   location: 'Muwaileh Commercial Industrial Zone, Emirate of Sharjah - UAE',
   phonePrimary: '+971 52 333 5809',
   phoneSecondary: '+971 65 370 008',
@@ -53,71 +54,15 @@ export const procedureTags = [
   'Cupping Therapy',
 ]
 
-export const serviceGroups = [
-  {
-    name: 'Dentistry',
-    description:
-      'Cosmetic dentistry is concerned with the appearance of teeth and the enhancement of a person\'s smile.',
-    image: '/images/ijmc/service-dentistry.webp',
-    items: ['Dental Treatment', 'Veneers', 'Hollywood Smile', 'Orthodontist', 'Children Teeth'],
-  },
-  {
-    name: 'Cosmetology & Skin Care',
-    description:
-      'General dentists provide services related to the general maintenance of oral hygiene and tooth health.',
-    image: '/images/ijmc/service-cosmetology.webp',
-    items: [
-      'Root Canal Therapy',
-      'Nervous Patients',
-      'Jaw Joint Problems',
-      'Pregnant Woman',
-      'Snoring & Sleep Apnoea Solutions',
-      'NHS Dentistry',
-    ],
-  },
-  {
-    name: 'Cupping',
-    description: 'Your child will receive state-of-the-art oral care from our team.',
-    image: '/images/ijmc/service-cupping.webp',
-    items: [
-      'Dental Emergencies',
-      'Exams & Dental Cleanings',
-      'Dental Sedation',
-      'Digital X-Rays',
-      'Fluoride Treatments',
-      'Dental Restorations',
-    ],
-  },
-  {
-    name: 'Tests & Intravenous Injections',
-    description: 'When teeth are lost because of disease or an accident, dental implants may be a good option.',
-    image: '/images/ijmc/service-tests.webp',
-    items: ['Same Day Implants', 'Implant Bridges', 'Dental Implants', 'All on 4', 'Implant Dentures'],
-  },
-  {
-    name: 'Laser',
-    description:
-      'Diagnosis and treatment of improper bites and irregularity of teeth.',
-    image: '/images/ijmc/service-cosmetology.webp',
-    items: [
-      'Smilelign Clear Aligners',
-      'Lingual Braces',
-      'Ceramic Braces',
-      'Damon Braces',
-      'Six Month Smiles',
-      'Invisible Braces',
-    ],
-  },
-]
-
 export const servicesIntro =
   'All these services are rendered to enable patients enjoy a healthy life style where they feel no hesitation in displaying their beautiful smile.'
 
 export const specialists = [
   {
+    slug: 'dr-fatima-anjam',
     name: 'Dr. Fatima Anjam',
     focus: 'General Dentist Cosmetics',
-    image: '/images/ijmc/specialist-fatima.jpg',
+    image: '/images/ijmc/doctor-fatima.webp',
     treatments: [
       'Cosmetic Dentistry',
       'Dental Fillings',
@@ -126,9 +71,10 @@ export const specialists = [
     ],
   },
   {
+    slug: 'dr-haneen-anabtawi',
     name: 'Dr. Haneen Anabtawi',
     focus: 'Orthodontics',
-    image: '/images/ijmc/specialist-haneen.jpg',
+    image: '/images/ijmc/doctor-haneen.webp',
     treatments: [
       'Orthodontics and jaw alignment',
       'Fixed and removable orthodontic braces',
@@ -137,33 +83,38 @@ export const specialists = [
     ],
   },
   {
+    slug: 'dr-rawan-qabbani',
     name: 'Dr. Rawan Qabbani',
     focus: 'Smile Makeovers',
-    image: '/images/ijmc/specialist-rawan.webp',
+    image: '/images/ijmc/doctor-rawan.webp',
     treatments: ['Veneers', 'Cosmetic and therapeutic fillings', 'Root canal treatments', 'Comprehensive pediatric dentistry'],
   },
   {
+    slug: 'dr-jumaa-mohammad-alarran',
     name: 'Dr. Jumaa Mohammad Alarran',
     focus: 'General Dentist',
-    image: '/images/ijmc/specialist-jumaa.jpg',
+    image: '/images/ijmc/doctor-jumaa.webp',
     treatments: ['Root canal treatment', 'Fixed and removable prosthetics', 'Cosmetic fillings', 'Hollywood smile makeover'],
   },
   {
+    slug: 'dr-karim-hossam',
     name: 'Dr. Karim Hossam',
     focus: 'Smile makeovers',
-    image: '/images/ijmc/specialist-karim.jpg',
+    image: '/images/ijmc/doctor-karim.webp',
     treatments: ['Veneers', 'Cosmetic and therapeutic fillings', 'Root canal treatments', 'Comprehensive pediatric dentistry'],
   },
   {
+    slug: 't-iman-essam',
     name: 'T. Iman Essam',
     focus: 'Complementary Medicine & Cupping Therapy',
-    image: '/images/ijmc/specialist-iman.jpg',
+    image: '/images/ijmc/doctor-iman.webp',
     treatments: ['Dry & Wet cupping', 'Sliding cupping', 'Cosmetic cupping', 'Sports cupping'],
   },
   {
+    slug: 'dr-raghad-al-sabbagh',
     name: 'Dr. Raghad Al-Sabbagh',
     focus: 'Cosmetic Medicine',
-    image: '/images/ijmc/specialist-iman.jpg',
+    image: '/images/ijmc/doctor-raghad.webp',
     treatments: ['Hair treatment', 'Skin treatment', 'Skin rejuvenation injections', 'Peels'],
   },
 ]
@@ -244,6 +195,65 @@ export const faqs = [
 export const clinicReview = {
   score: '4.9',
   basedOn: '666 reviews',
+  count: '666',
+  writeLink: 'https://search.google.com/local/writereview?placeid=ChIJgRt_Jy5ZXz4RjzKQWffK2KU',
   source: 'Google',
   link: 'https://search.google.com/local/reviews?placeid=ChIJgRt_Jy5ZXz4RjzKQWffK2KU',
 }
+
+// Working hours as published on ijmc.ae/contacts.
+export const workingHours = [
+  { day: 'Saturday', time: '9:00 AM – 9:00 PM' },
+  { day: 'Friday', time: '12:30 PM – 9:00 PM' },
+]
+
+export const aboutContent = {
+  history: [
+    'In 2014, our journey began with a unified team of dedicated doctors and specialists who shared a single vision — to provide comprehensive healthcare rooted in our values and a deep commitment to serving our community. From this vision, IJ Medical Center was established, quickly earning the trust and respect of our patients through exceptional care and professionalism.',
+    'As the years passed, our ambitions grew and our vision expanded. In 2021, we took a major step forward by broadening our services and evolving into a fully integrated medical center that offers a complete range of medical, dental, cosmetic, dermatology, laser, and cupping treatments, delivering holistic care under one roof.',
+  ],
+  milestones: [
+    { year: '2014', text: 'IJ Medical Center founded by a team of dedicated doctors and specialists.' },
+    { year: '2021', text: 'Expanded into a fully integrated center for medical, dental, cosmetic, dermatology, laser and cupping care.' },
+  ],
+  mission:
+    'Our mission at IJ Medical Center is to deliver comprehensive, patient-centered healthcare that combines medical excellence with compassion and integrity. We are committed to providing high-quality services across medical, dental, dermatology, cosmetology, and laser treatments, using advanced technology and personalized care to enhance the health, confidence, and well-being of our community.',
+  vision:
+    'Our vision is to become a leading integrated healthcare center recognized for excellence, innovation, and trust. We strive to set new standards in multidisciplinary care by continuously evolving our services, embracing advanced treatments, and creating a patient experience that is safe, comfortable, and results-driven.',
+  advantages: [
+    'Specialists and Dentists as One Team',
+    'Initial Dental Assessment',
+    'All Types of Dental Services',
+    'Safety by Credentials',
+    'Dental Implant Experience',
+    'Innovation',
+    '3D Imaging Center',
+    'On-site Laboratory',
+    '“Same Day” Dentistry',
+    '“Same Day” Dental Implants',
+    'Innovative Clinic Design',
+    'Complimentary Consultations',
+    'Insurance and Financing',
+  ],
+}
+
+export const clinicTour = [
+  { image: '/images/ijmc/clinic-reception.webp', label: 'Reception' },
+  { image: '/images/ijmc/clinic-lounge.webp', label: 'Patient Lounge' },
+  { image: '/images/ijmc/clinic-dental-room.webp', label: 'Dental Suite' },
+  { image: '/images/ijmc/clinic-cosmetic-room.webp', label: 'Cosmetic Treatment Room' },
+  { image: '/images/ijmc/clinic-spa-suite.webp', label: 'Spa Suite' },
+  { image: '/images/ijmc/clinic-green-wall.webp', label: 'Waiting Area' },
+  { image: '/images/ijmc/departments/hydrafacial-room.webp', label: 'HydraFacial Room' },
+  { image: '/images/ijmc/clinic-exterior.webp', label: 'Clinic Entrance' },
+]
+
+export const beforeAfterGallery = {
+  dental: [1, 2, 3, 4, 5, 6].map((n) => ({ image: `/images/ijmc/gallery/dental-${n}.webp`, label: 'Dental result' })),
+  cosmetic: [1, 2, 3, 4, 5, 6].map((n) => ({ image: `/images/ijmc/gallery/cosmetic-${n}.webp`, label: 'Cosmetic result' })),
+}
+
+export const whatsappLink = (message) =>
+  `https://wa.me/971523335809?text=${encodeURIComponent(message)}`
+
+export const telLink = (phone) => `tel:${phone.replace(/\s/g, '')}`

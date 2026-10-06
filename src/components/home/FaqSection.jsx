@@ -1,22 +1,38 @@
-export default function FaqSection({ faqs }) {
+import { Link } from 'react-router-dom'
+import { useLanguage } from '../../i18n/LanguageContext'
+import useContent from '../../i18n/useContent'
+
+export default function FaqSection({ faqs: faqsProp, eyebrow, title, text }) {
+  const { t } = useLanguage()
+  const content = useContent()
+  const faqs = faqsProp ?? content.faqs
   return (
     <section className="section-shell reveal scroll-reveal overflow-hidden bg-transparent">
-      <p className="text-sm uppercase tracking-[0.12em] text-[#5d634a]">FAQ</p>
-      <h2 className="mt-2 font-heading text-5xl leading-[0.95] text-[#20241d]">GOT ANY QUESTIONS?</h2>
-      <div className="surface-panel scroll-stagger mt-5 rounded-[0.85rem] px-5 py-4 sm:px-8 sm:py-6">
-        {faqs.map((item) => (
-          <details
-            key={item.question}
-            className="stagger-item border-b border-[#d8ddcd] py-4 sm:py-5"
-            open={item.question === faqs[0].question}
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-2xl font-medium text-[#20241d]">
-              <span>{item.question}</span>
-              <span className="text-4xl font-light text-[#8d9271]">&rarr;</span>
-            </summary>
-            <p className="mt-3 max-w-4xl text-lg leading-relaxed text-slate-700">{item.answer}</p>
-          </details>
-        ))}
+      <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <div>
+          <p className="eyebrow-pill">{eyebrow ?? t('faq.eyebrow')}</p>
+          <h2 className="section-heading mt-5">{title ?? t('faq.title')}</h2>
+          <p className="section-lead mt-4 max-w-md">{text ?? t('faq.text')}</p>
+          <Link to="/contact" className="btn-secondary mt-8 inline-flex">
+            {t('cta.contactUs')}
+          </Link>
+        </div>
+
+        <div className="surface-panel scroll-stagger rounded-[0.85rem] px-5 py-2 sm:px-8 sm:py-3">
+          {faqs.map((item, index) => (
+            <details
+              key={item.question}
+              className="faq-item stagger-item border-b border-[#d8ddcd] py-5 last:border-b-0"
+              open={index === 0}
+            >
+              <summary className="flex cursor-pointer items-center justify-between gap-4 text-lg font-semibold text-[#20241d]">
+                <span>{item.question}</span>
+                <span className="faq-toggle text-xl font-light" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-3 max-w-2xl pe-12 text-base leading-relaxed text-slate-600">{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   )
