@@ -28,9 +28,9 @@ export default function TestimonialsSection() {
           </div>
         </div>
       </div>
-      <div className="scroll-stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="scroll-stagger no-scrollbar -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3">
         {testimonials.map((item) => (
-          <article key={item.name} className="stagger-item flex h-full flex-col rounded-[0.85rem] border border-[#d8ddcd] bg-white p-6 shadow-[0_14px_34px_-30px_rgba(32,36,29,0.35)] sm:p-7">
+          <article key={item.name} className="stagger-item flex h-full w-[85%] shrink-0 snap-start flex-col md:w-auto rounded-[0.85rem] border border-[#d8ddcd] bg-white p-6 shadow-[0_14px_34px_-30px_rgba(32,36,29,0.35)] sm:p-7">
             <p className="tracking-[0.12em] text-[#b89b4a]" aria-label={t('reviews.stars')}>&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <p className="mt-4 flex-1 text-[0.98rem] leading-relaxed text-slate-700">&ldquo;{item.text}&rdquo;</p>
             <div className="mt-6 flex items-center gap-3 border-t border-[#dfe3d4] pt-5">

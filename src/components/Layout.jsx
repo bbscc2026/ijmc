@@ -23,6 +23,14 @@ function navClass({ isActive }) {
 export default function Layout() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const { pathname } = useLocation()
   const { t, toggleLang } = useLanguage()
   const { departments, departmentCategories, contactInfo, socialLinks, clinicReview, workingHours, telLink, whatsappLink } = useContent()
@@ -43,9 +51,9 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-[#f7f8f3] pb-16 text-slate-900 md:pb-0">
-      <header className="sticky left-0 top-0 z-50 w-full bg-white/90 py-2 backdrop-blur-xl md:absolute md:bg-transparent md:py-0 md:backdrop-blur-none">
+      <header className={`sticky start-0 top-0 z-50 w-full bg-white/90 py-2 backdrop-blur-xl transition-[padding] duration-300 md:fixed md:inset-x-0 md:bg-transparent md:backdrop-blur-none ${isScrolled ? 'md:py-2' : 'md:py-0'}`}>
         <div className="mx-auto max-w-7xl px-3 pt-0 sm:px-6 sm:pt-0 lg:px-8">
-          <div className="rounded-[0.85rem] border border-[#dfe3d4] bg-white/92 px-3 py-2 shadow-[0_18px_44px_-34px_rgba(32,36,29,0.42)] backdrop-blur-xl md:py-3 md:shadow-none lg:px-6">
+          <div className={`rounded-[0.85rem] border border-[#dfe3d4] bg-white/92 px-3 py-2 shadow-[0_18px_44px_-34px_rgba(32,36,29,0.42)] backdrop-blur-xl transition-[padding,box-shadow,background-color] duration-300 lg:px-6 ${isScrolled ? 'md:bg-white/97 md:py-2 md:shadow-[0_18px_44px_-28px_rgba(32,36,29,0.45)]' : 'md:py-3 md:shadow-none'}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <NavLink to="/" className="flex items-center">
                 <img src="/images/ijmc/logo-ijmc.png" alt={t('brand.name')} className="h-10 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[180px]" />
@@ -296,16 +304,16 @@ export default function Layout() {
             </article>
           </div>
 
-          <div className="mt-8 grid gap-6 border-t border-[#d8ddcd] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-[#d8ddcd] pt-8 lg:grid-cols-4">
             {departmentCategories.map((category) => (
               <div key={category.key}>
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{category.label}</p>
-                <ul className="mt-3 grid gap-2 text-sm text-slate-600">
+                <ul className="mt-2 grid text-sm text-slate-600">
                   {departments
                     .filter((department) => department.category === category.key)
                     .map((department) => (
                       <li key={department.slug}>
-                        <Link to={`/services/${department.slug}`} className="transition hover:text-[#5d634a]">{department.name}</Link>
+                        <Link to={`/services/${department.slug}`} className="inline-block py-1.5 transition hover:text-[#5d634a]">{department.name}</Link>
                       </li>
                     ))}
                 </ul>
@@ -313,10 +321,10 @@ export default function Layout() {
             ))}
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('footer.clinic')}</p>
-              <ul className="mt-3 grid gap-2 text-sm text-slate-600">
+              <ul className="mt-2 grid text-sm text-slate-600">
                 {links.slice(1).map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className="transition hover:text-[#5d634a]">{t(link.labelKey)}</Link>
+                    <Link to={link.to} className="inline-block py-1.5 transition hover:text-[#5d634a]">{t(link.labelKey)}</Link>
                   </li>
                 ))}
               </ul>

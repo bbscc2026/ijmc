@@ -21,12 +21,12 @@ export default function HeroBanner({
       <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-10">
         {breadcrumbs && (
           <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-white/70">
-            <Link to="/" className="transition hover:text-white">{t('nav.home')}</Link>
+            <Link to="/" className="py-1 transition hover:text-white">{t('nav.home')}</Link>
             {breadcrumbs.map((crumb) => (
               <span key={crumb.label} className="flex items-center gap-2">
                 <span aria-hidden="true">/</span>
                 {crumb.to ? (
-                  <Link to={crumb.to} className="transition hover:text-white">{crumb.label}</Link>
+                  <Link to={crumb.to} className="py-1 transition hover:text-white">{crumb.label}</Link>
                 ) : (
                   <span className="text-white">{crumb.label}</span>
                 )}

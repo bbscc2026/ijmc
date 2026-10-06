@@ -32,7 +32,8 @@ body,
 #root {
   margin: 0;
   min-height: 100%;
-  overflow-x: hidden;
+  /* clip (not hidden) so the sticky header keeps working */
+  overflow-x: clip;
 }
 
 body {
@@ -599,4 +600,12 @@ html[lang='ar'] h3 {
 
 .marquee-shell {
   direction: ltr;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

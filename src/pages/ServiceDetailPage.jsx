@@ -71,9 +71,9 @@ export default function ServiceDetailPage() {
                 <SectionTitle eyebrow={t('detail.treatments')} title={department.treatmentsTitle ?? t('detail.ourTreatments')} text={department.treatmentsIntro} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   {department.treatments.map((treatment, index) => (
-                    <div key={treatment.name} className="interactive-lift rounded-[0.85rem] border border-[#d8ddcd] bg-white p-5 sm:p-6">
+                    <div key={treatment.name} className="interactive-lift rounded-[0.85rem] border border-[#d8ddcd] bg-white p-4 sm:p-6">
                       <p className="text-sm font-light text-[#8d9271]">{String(index + 1).padStart(2, '0')}</p>
-                      <h3 className="mt-2 font-heading text-xl text-[#20241d]">{treatment.name}</h3>
+                      <h3 className="mt-1 font-heading text-lg sm:mt-2 sm:text-xl text-[#20241d]">{treatment.name}</h3>
                       <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-600">{treatment.text}</p>
                       {treatment.note && (
                         <p className="mt-3 inline-flex rounded-full bg-[#f1f3ea] px-3 py-1 text-xs font-semibold text-[#5d634a]">
@@ -106,13 +106,13 @@ export default function ServiceDetailPage() {
 
           <aside className="grid gap-4 lg:sticky lg:top-28">
             {doctor && (
-              <article className="surface-panel overflow-hidden rounded-[0.85rem]">
-                <div className="aspect-[4/3] overflow-hidden bg-[#e9ebe3]">
+              <article className="surface-panel grid grid-cols-[104px_1fr] overflow-hidden rounded-[0.85rem] sm:grid-cols-[160px_1fr] lg:block">
+                <div className="h-full overflow-hidden bg-[#e9ebe3] lg:aspect-[4/3] lg:h-auto">
                   <img src={doctor.image} alt={doctor.name} className="h-full w-full object-cover object-top" />
                 </div>
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('detail.askDoctor')}</p>
-                  <h3 className="mt-2 font-heading text-2xl text-[#20241d]">
+                  <h3 className="mt-1 font-heading text-xl text-[#20241d] sm:mt-2 sm:text-2xl">
                     <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5d634a]">{doctor.name}</Link>
                   </h3>
                   <p className="text-sm text-slate-600">{doctor.focus}</p>
@@ -120,7 +120,7 @@ export default function ServiceDetailPage() {
                     href={whatsappLink(t('msg.bookDoctor', { name: doctor.name }))}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-primary mt-5 inline-flex w-full justify-center"
+                    className="btn-primary mt-3 inline-flex w-full justify-center px-3 sm:mt-5"
                   >
                     {t('cta.bookConsultation')}
                   </a>
@@ -128,7 +128,7 @@ export default function ServiceDetailPage() {
               </article>
             )}
 
-            <nav aria-label={t('detail.allDepartments')} className="surface-panel rounded-[0.85rem] p-5">
+            <nav aria-label={t('detail.allDepartments')} className="surface-panel hidden rounded-[0.85rem] p-5 lg:block">
               <p className="px-2 text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('detail.allDepartments')}</p>
               <ul className="mt-3 grid gap-1">
                 {departments.map((item) => (

@@ -57,17 +57,17 @@ export default function PhilosophySection() {
 
       <div className="scroll-stagger grid gap-4 md:grid-cols-3">
         {philosophyItems.map((item) => (
-          <article key={item.key} className="philosophy-point stagger-item interactive-lift flex flex-col justify-between rounded-[0.85rem] border border-[#d8ddcd] bg-white p-6 shadow-sm sm:p-8 lg:min-h-[340px] lg:p-9">
+          <article key={item.key} className="philosophy-point stagger-item interactive-lift flex flex-col justify-between rounded-[0.85rem] border border-[#d8ddcd] bg-white p-5 shadow-sm sm:p-8 lg:min-h-[340px] lg:p-9">
             <div>
-              <span className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[#f1f3ea] text-[#5d634a]" aria-hidden="true">
+              <span className="mb-4 inline-flex h-12 w-12 sm:mb-6 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-[#f1f3ea] text-[#5d634a]" aria-hidden="true">
                 <span className="philosophy-icon h-7 w-7">{item.icon}</span>
               </span>
               <h3 className="font-heading text-2xl leading-[1.15] text-[#20241d]">{t(`${item.key}.title`)}</h3>
-              <p className="mt-4 text-[1.05rem] leading-relaxed text-slate-600">{t(`${item.key}.text`)}</p>
+              <p className="mt-3 text-base leading-relaxed text-slate-600 sm:mt-4 sm:text-[1.05rem]">{t(`${item.key}.text`)}</p>
             </div>
             <Link
               to="/services"
-              className="mt-8 inline-flex text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a] transition-colors hover:text-[#20241d]"
+              className="mt-4 inline-flex py-2 text-xs font-bold uppercase sm:mt-8 tracking-[0.15em] text-[#5d634a] transition-colors hover:text-[#20241d]"
             >
               {t('cta.knowMore')} <span className="dir-arrow ms-2">&rarr;</span>
             </Link>

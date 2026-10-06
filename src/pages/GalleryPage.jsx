@@ -49,7 +49,7 @@ export default function GalleryPage() {
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle eyebrow={t('results.eyebrow')} title={t('results.treatmentResults')} />
-          <div role="tablist" aria-label={t('galleryPage.filter')} className="mb-8 inline-flex w-fit flex-wrap gap-1 rounded-xl border border-[#dfe3d4] bg-[#f5f6f1] p-1 text-sm font-semibold">
+          <div role="tablist" aria-label={t('galleryPage.filter')} className="mb-6 grid w-full grid-cols-3 gap-1 rounded-xl border border-[#dfe3d4] bg-[#f5f6f1] p-1 text-xs font-semibold sm:mb-8 sm:inline-flex sm:w-fit sm:text-sm">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
@@ -59,8 +59,8 @@ export default function GalleryPage() {
                 onClick={() => setActiveTab(tab.key)}
                 className={
                   activeTab === tab.key
-                    ? 'rounded-lg bg-[#5d634a] px-4 py-2 text-white shadow-[0_12px_28px_-20px_rgba(93,99,74,0.9)]'
-                    : 'rounded-lg px-4 py-2 text-slate-600 transition hover:bg-white hover:text-[#5d634a]'
+                    ? 'rounded-lg bg-[#5d634a] px-2 py-2.5 text-white shadow-[0_12px_28px_-20px_rgba(93,99,74,0.9)] sm:px-4 sm:py-2'
+                    : 'rounded-lg px-2 py-2.5 text-slate-600 transition hover:bg-white hover:text-[#5d634a] sm:px-4 sm:py-2'
                 }
               >
                 {t(tab.labelKey)}
@@ -69,7 +69,7 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {results.map((item) => (
             <button
               key={item.image}

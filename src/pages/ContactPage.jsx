@@ -44,21 +44,22 @@ export default function ContactPage() {
       label: t('cta.callUs'),
       content: (
         <>
-          <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="block w-fit hover:text-[#5d634a]">{contactInfo.phonePrimary}</a>
-          <a href={telLink(contactInfo.phoneSecondary)} dir="ltr" className="block w-fit hover:text-[#5d634a]">{contactInfo.phoneSecondary}</a>
+          <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="block w-fit py-1 hover:text-[#5d634a]">{contactInfo.phonePrimary}</a>
+          <a href={telLink(contactInfo.phoneSecondary)} dir="ltr" className="block w-fit py-1 hover:text-[#5d634a]">{contactInfo.phoneSecondary}</a>
         </>
       ),
     },
     {
       label: t('cta.email'),
-      content: <a href={`mailto:${contactInfo.email}`} className="hover:text-[#5d634a]">{contactInfo.email}</a>,
+      content: <a href={`mailto:${contactInfo.email}`} className="inline-block py-1.5 hover:text-[#5d634a]">{contactInfo.email}</a>,
     },
     {
       label: t('cta.visitUs'),
+      wide: true,
       content: (
         <>
           <span className="block">{contactInfo.location}</span>
-          <a href={contactInfo.mapUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">
+          <a href={contactInfo.mapUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex py-2 text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">
             {t('cta.getDirections')} <span className="dir-arrow ms-2" aria-hidden="true">&rarr;</span>
           </a>
         </>
@@ -66,6 +67,7 @@ export default function ContactPage() {
     },
     {
       label: t('footer.hours'),
+      wide: true,
       content: workingHours.map((item) => (
         <span key={item.day} className="block">
           <span className="text-slate-500">{item.day}:</span> {item.time}
@@ -88,11 +90,11 @@ export default function ContactPage() {
       </section>
 
       <section className="section-shell reveal overflow-hidden bg-transparent">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {cards.map((card) => (
-            <article key={card.label} className="surface-panel rounded-[0.85rem] p-6">
+            <article key={card.label} className={`surface-panel rounded-[0.85rem] p-4 sm:p-6 ${card.wide ? 'col-span-2 sm:col-span-1' : ''}`}>
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{card.label}</p>
-              <div className="mt-3 text-[0.98rem] leading-relaxed text-[#20241d]">{card.content}</div>
+              <div className="mt-2 break-words text-[0.95rem] leading-relaxed text-[#20241d] sm:mt-3 sm:text-[0.98rem]">{card.content}</div>
             </article>
           ))}
         </div>
@@ -125,11 +127,11 @@ export default function ContactPage() {
                 <textarea rows={4} className={`${fieldClass} resize-y`} value={form.message} onChange={update('message')} placeholder={t('contactPage.messagePlaceholder')} />
               </label>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button type="submit" value="whatsapp" className="btn-primary inline-flex">
+            <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+              <button type="submit" value="whatsapp" className="btn-primary inline-flex justify-center">
                 {t('contactPage.sendWhatsApp')}
               </button>
-              <button type="submit" value="email" className="btn-secondary inline-flex">
+              <button type="submit" value="email" className="btn-secondary inline-flex justify-center">
                 {t('contactPage.sendEmail')}
               </button>
             </div>

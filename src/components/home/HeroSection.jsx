@@ -32,7 +32,7 @@ export default function HeroSection() {
                 {t('cta.exploreServices')}
               </Link>
             </div>
-            <a href={clinicReview.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-3 text-sm text-white/80 transition hover:text-white">
+            <a href={clinicReview.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 py-2 text-sm text-white/80 transition hover:text-white">
               <span className="tracking-[0.12em] text-[#e9d9a6]">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
               <span>
                 {t('hero.rating', { score: clinicReview.score, count: clinicReview.count })}

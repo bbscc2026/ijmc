@@ -11,8 +11,8 @@ export default function ServicesSection() {
 
   return (
     <section className="section-shell reveal scroll-reveal overflow-hidden bg-transparent">
-      <div className="scroll-stagger grid gap-4 lg:grid-cols-4">
-        <article className="stagger-item surface-panel flex flex-col justify-between rounded-[0.85rem] p-6 sm:p-8 lg:col-span-2 lg:min-h-[320px]">
+      <div className="scroll-stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <article className="stagger-item surface-panel flex flex-col justify-between col-span-2 rounded-[0.85rem] p-6 sm:p-8 lg:min-h-[320px]">
           <div>
             <p className="eyebrow-pill">{t('services.eyebrow')}</p>
             <h2 className="section-heading mt-5">{t('services.title')}</h2>
@@ -20,7 +20,7 @@ export default function ServicesSection() {
               {t('services.text')}
             </p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2 sm:mt-8">
             {departments.map((department) => (
               <Link key={department.slug} to={`/services/${department.slug}`} className="chip-link text-sm font-medium">
                 {department.name}
@@ -34,21 +34,21 @@ export default function ServicesSection() {
               <Link
                 key={group.slug}
                 to={`/services/${group.slug}`}
-                className="brand-panel stagger-item group interactive-lift relative flex flex-col overflow-hidden rounded-[0.85rem] p-6 text-white sm:p-8 lg:min-h-[320px]"
+                className="brand-panel stagger-item group interactive-lift relative flex flex-col overflow-hidden rounded-[0.85rem] p-4 text-white sm:p-8 lg:min-h-[320px]"
               >
-                <p className="relative text-3xl font-light text-white/62 transition-colors duration-500 group-hover:text-white">{String(index + 1).padStart(2, '0')}</p>
-                <h3 className="relative mt-12 font-heading text-2xl leading-[1.08] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 sm:mt-16 sm:text-3xl lg:mt-16">{group.name}</h3>
-                <p className="relative mt-5 max-w-xs text-[0.98rem] leading-relaxed text-white/78 transition-colors duration-500 group-hover:text-white">
+                <p className="relative text-xl font-light text-white/62 sm:text-3xl transition-colors duration-500 group-hover:text-white">{String(index + 1).padStart(2, '0')}</p>
+                <h3 className="relative mt-6 font-heading text-lg leading-[1.15] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 sm:mt-16 sm:text-3xl">{group.name}</h3>
+                <p className="relative mt-5 hidden max-w-xs text-[0.98rem] sm:block leading-relaxed text-white/78 transition-colors duration-500 group-hover:text-white">
                   {group.summary}
                 </p>
-                <span className="relative mt-auto inline-flex items-center gap-2 pt-6 text-xs font-bold uppercase tracking-[0.15em] text-white/80 transition-colors group-hover:text-white">
+                <span className="relative mt-auto inline-flex items-center gap-2 pt-4 text-[0.7rem] sm:pt-6 sm:text-xs font-bold uppercase tracking-[0.15em] text-white/80 transition-colors group-hover:text-white">
                   {t('cta.learnMore')} <span className="dir-arrow" aria-hidden="true">&rarr;</span>
                 </span>
               </Link>
           )
         })}
 
-        <article className="stagger-item group interactive-lift relative min-h-[260px] overflow-hidden rounded-[0.85rem] sm:min-h-[300px] lg:col-span-2 lg:min-h-[300px]">
+        <article className="stagger-item group interactive-lift relative col-span-2 min-h-[200px] overflow-hidden rounded-[0.85rem] sm:min-h-[300px]">
           <img
             src="/images/ijmc/clinic-cosmetic-room.webp"
             alt={t('about.gallery3')}

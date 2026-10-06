@@ -19,13 +19,13 @@ export default function ContactCtaSection() {
             <div>
               <dt className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('cta.callUs')}</dt>
               <dd className="mt-1.5 text-[0.98rem] text-[#20241d]">
-                <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="hover:text-[#5d634a]">{contactInfo.phonePrimary}</a>
+                <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="inline-block py-1.5 hover:text-[#5d634a]">{contactInfo.phonePrimary}</a>
               </dd>
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('cta.email')}</dt>
               <dd className="mt-1.5 text-[0.98rem] text-[#20241d]">
-                <a href={`mailto:${contactInfo.email}`} className="hover:text-[#5d634a]">{contactInfo.email}</a>
+                <a href={`mailto:${contactInfo.email}`} className="inline-block py-1.5 hover:text-[#5d634a]">{contactInfo.email}</a>
               </dd>
             </div>
             <div className="sm:col-span-2">

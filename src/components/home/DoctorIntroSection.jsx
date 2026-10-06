@@ -96,7 +96,7 @@ export default function DoctorIntroSection() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.55fr_0.45fr]">
-        <div className="surface-panel flex flex-col justify-center rounded-[0.85rem] p-6 sm:p-8 lg:p-12">
+        <div className="surface-panel flex flex-col justify-center rounded-[0.85rem] p-5 sm:p-8 lg:p-12">
           <p className="mb-6 text-sm font-bold uppercase tracking-[0.15em] text-[#5d634a]">
             {t('doctorIntro.label')}
           </p>
@@ -119,7 +119,7 @@ export default function DoctorIntroSection() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="interactive-lift relative min-h-[340px] overflow-hidden rounded-[0.85rem] bg-[#e9ebe3] sm:min-h-[430px] lg:min-h-[460px]">
+          <div className="interactive-lift relative min-h-[320px] overflow-hidden rounded-[0.85rem] bg-[#e9ebe3] sm:min-h-[430px] lg:min-h-[460px]">
             <img
               src="/images/ijmc/doctor-fatima.webp"
               alt={t('doctorIntro.caption')}
@@ -131,7 +131,7 @@ export default function DoctorIntroSection() {
         </div>
       </div>
 
-      <div className="scroll-stagger mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="scroll-stagger mt-6 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
         {achievements.map((item) => (
           <AnimatedAchievement key={item.value} value={item.value} label={item.label} />
         ))}
