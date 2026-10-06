@@ -609,3 +609,141 @@ html[lang='ar'] h3 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ---------- Micro-animations ---------- */
+
+/* Hero headline: words rise in one by one */
+.word-reveal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.06em 0.1em;
+}
+
+.word-reveal > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: wordRise 820ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 250ms);
+}
+
+@keyframes wordRise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Thin reading-progress line under the header */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--brand), var(--brand-700));
+  pointer-events: none;
+}
+
+[dir='rtl'] .scroll-progress {
+  transform-origin: right;
+}
+
+/* Soft light sweep across primary buttons */
+.btn-primary,
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after,
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out);
+}
+
+.btn-primary:hover::after,
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Arrows nudge forward on hover */
+.dir-arrow {
+  display: inline-block;
+  transition: transform 260ms var(--ease-out);
+}
+
+a:hover .dir-arrow,
+button:hover .dir-arrow {
+  transform: translateX(4px);
+}
+
+[dir='rtl'] a:hover .dir-arrow,
+[dir='rtl'] button:hover .dir-arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* "Live" dot on section labels */
+.eyebrow-pill::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-end: 0.55rem;
+  border-radius: 999px;
+  background: var(--brand);
+  box-shadow: 0 0 0 0 rgba(141, 146, 113, 0.55);
+  animation: livePulse 2.4s ease-out infinite;
+}
+
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(141, 146, 113, 0.55);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgba(141, 146, 113, 0);
+  }
+}
+
+/* Pulse ring behind the floating WhatsApp button */
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: #25d366;
+  animation: ringPulse 2.6s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+
+  80%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Department ticker */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove 38s linear infinite;
+}
+
+.ticker-shell:hover .ticker-track {
+  animation-play-state: paused;
+}

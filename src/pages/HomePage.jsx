@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AboutSection from '../components/home/AboutSection'
 import ContactCtaSection from '../components/home/ContactCtaSection'
+import DepartmentTicker from '../components/home/DepartmentTicker'
 import DoctorIntroSection from '../components/home/DoctorIntroSection'
 import FaqSection from '../components/home/FaqSection'
 import HeroSection from '../components/home/HeroSection'
@@ -104,6 +105,7 @@ export default function HomePage() {
   return (
     <main ref={pageRef} className="page-shell home-shell">
       <HeroSection />
+      <DepartmentTicker />
       <ServicesSection />
       <AboutSection />
       <DoctorIntroSection />

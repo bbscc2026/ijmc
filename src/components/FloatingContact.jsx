@@ -36,7 +36,7 @@ export default function FloatingContact() {
         target="_blank"
         rel="noreferrer"
         aria-label={t('cta.chatWhatsApp')}
-        className="group fixed bottom-6 end-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:bg-[#1ebe5b] md:inline-flex"
+        className="pulse-ring group fixed bottom-6 end-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:bg-[#1ebe5b] md:inline-flex"
       >
         <WhatsAppIcon className="h-7 w-7" />
         <span className="pointer-events-none absolute end-full me-3 whitespace-nowrap rounded-full bg-[#20241d] px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition group-hover:opacity-100">

@@ -21,7 +21,14 @@ export default function HeroSection() {
           <div className="hero-copy w-full pb-12 pt-32 sm:max-w-3xl md:pb-0">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#eef0e6]">{t('hero.eyebrow')}</p>
             <h1 className="max-w-3xl font-heading text-[2.35rem] leading-[1.08] text-white md:text-[4.2rem]">
-              {t('hero.title')}
+              {t('hero.title')
+                .split(' ')
+                .map((word, index) => (
+                  <span key={`${word}-${index}`} className="word-reveal" style={{ '--i': index }}>
+                    <span>{word}</span>
+                  </span>
+                ))
+                .reduce((acc, word, index) => (index ? [...acc, ' ', word] : [word]), [])}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/86">{t('hero.text')}</p>
             <div className="mt-8 flex flex-wrap gap-3">

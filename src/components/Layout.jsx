@@ -3,7 +3,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import useContent from '../i18n/useContent'
 import FloatingContact from './FloatingContact'
-import SocialIcon from './SocialIcon'
+import SiteFooter from './SiteFooter'
+import ScrollProgress from './ScrollProgress'
 
 const links = [
   { labelKey: 'nav.home', to: '/' },
@@ -33,7 +34,7 @@ export default function Layout() {
   }, [])
   const { pathname } = useLocation()
   const { t, toggleLang } = useLanguage()
-  const { departments, departmentCategories, contactInfo, socialLinks, clinicReview, workingHours, telLink, whatsappLink } = useContent()
+  const { departments, departmentCategories, contactInfo, telLink, whatsappLink } = useContent()
   const bookUrl = whatsappLink(t('msg.bookGeneral'))
 
   useEffect(() => {
@@ -112,7 +113,7 @@ export default function Layout() {
                   href={bookUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="hidden rounded-full bg-[#5d634a] px-5 py-2 text-sm font-semibold text-white shadow-[0_16px_30px_-24px_rgba(93,99,74,0.8)] transition hover:-translate-y-0.5 hover:bg-[#343827] sm:inline-flex"
+                  className="btn-shine hidden rounded-full bg-[#5d634a] px-5 py-2 text-sm font-semibold text-white shadow-[0_16px_30px_-24px_rgba(93,99,74,0.8)] transition hover:-translate-y-0.5 hover:bg-[#343827] sm:inline-flex"
                 >
                   {t('cta.bookNow')}
                 </a>
@@ -226,118 +227,10 @@ export default function Layout() {
         <Suspense fallback={<div className="min-h-[70vh]" aria-busy="true" />}>
           <Outlet />
         </Suspense>
-
-        <footer className="mt-10 rounded-[0.85rem] border border-[#dfe3d4] bg-[#eef0e6] p-5 shadow-[0_24px_70px_-48px_rgba(32,36,29,0.45)] sm:mt-16 sm:p-8 lg:p-10">
-          <div className="grid gap-4 border-b border-[#d8ddcd] pb-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-            <div>
-              <div className="mb-5 flex items-center">
-                <img src="/images/ijmc/logo-ijmc.png" alt={t('brand.name')} className="h-12 w-auto max-w-[190px] object-contain" />
-              </div>
-              <p className="inline-flex rounded-full border border-[#d8ddcd] bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">
-                {t('brand.name')}
-              </p>
-              <h3 className="mt-4 font-heading text-4xl leading-[1.15] text-[#20241d] md:text-5xl">
-                {t('footer.tagline')}
-              </h3>
-            </div>
-
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <a href={bookUrl} target="_blank" rel="noreferrer" className="rounded-full bg-[#5d634a] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#343827]">
-                {t('cta.chatWhatsApp')}
-              </a>
-              <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="rounded-full border border-[#8d9271] px-6 py-3 text-sm font-semibold text-[#5d634a] transition hover:-translate-y-0.5 hover:bg-white">
-                {contactInfo.phonePrimary}
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            <article className="surface-panel rounded-[0.85rem] p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('footer.visitUs')}</p>
-              <p className="mt-4 text-[1.02rem] leading-relaxed text-slate-700">{contactInfo.location}</p>
-              <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium">
-                <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="chip-link">{contactInfo.phonePrimary}</a>
-                <a href={telLink(contactInfo.phoneSecondary)} dir="ltr" className="chip-link">{contactInfo.phoneSecondary}</a>
-                <a href={`mailto:${contactInfo.email}`} className="chip-link">{contactInfo.email}</a>
-              </div>
-            </article>
-
-            <article className="surface-panel rounded-[0.85rem] p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('footer.follow')}</p>
-              <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#d8ddcd] bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-[#8d9271] hover:text-[#5d634a]"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <SocialIcon name={link.name} />
-                    <span>{link.name}</span>
-                  </a>
-                ))}
-              </div>
-              <a
-                href={clinicReview.link}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 block rounded-[0.7rem] border border-[#dfe3d4] bg-[#f7f8f3] p-4 text-sm leading-relaxed text-slate-700 transition hover:border-[#8d9271]"
-              >
-                {t('footer.reviewLine', { score: clinicReview.score, count: clinicReview.count })}
-              </a>
-            </article>
-
-            <article className="brand-panel rounded-[0.85rem] p-6 text-white">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">{t('footer.hours')}</p>
-              <ul className="mt-4 grid gap-3 text-sm">
-                {workingHours.map((item) => (
-                  <li key={item.day} className="flex items-center justify-between gap-4 border-b border-white/15 pb-3 last:border-b-0 last:pb-0">
-                    <span className="text-white/80">{item.day}</span>
-                    <span className="font-semibold">{item.time}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link to="/contact" className="mt-5 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#5d634a] transition hover:bg-[#f1f3ea]">
-                {t('cta.planVisit')}
-              </Link>
-            </article>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-[#d8ddcd] pt-8 lg:grid-cols-4">
-            {departmentCategories.map((category) => (
-              <div key={category.key}>
-                <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{category.label}</p>
-                <ul className="mt-2 grid text-sm text-slate-600">
-                  {departments
-                    .filter((department) => department.category === category.key)
-                    .map((department) => (
-                      <li key={department.slug}>
-                        <Link to={`/services/${department.slug}`} className="inline-block py-1.5 transition hover:text-[#5d634a]">{department.name}</Link>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            ))}
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('footer.clinic')}</p>
-              <ul className="mt-2 grid text-sm text-slate-600">
-                {links.slice(1).map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="inline-block py-1.5 transition hover:text-[#5d634a]">{t(link.labelKey)}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col gap-2 border-t border-[#d8ddcd] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {new Date().getFullYear()} {t('brand.legal')}. {t('footer.rights')}</p>
-            <p>{t('brand.city')}</p>
-          </div>
-        </footer>
       </div>
 
+      <SiteFooter />
+      <ScrollProgress />
       <FloatingContact />
     </div>
   )

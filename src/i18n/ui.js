@@ -141,6 +141,10 @@ export const ui = {
     'cta.quickText': 'Book your appointment, call our care team, or visit the contact page for full clinic details.',
 
     'footer.tagline': 'Let’s plan your next visit.',
+    'footer.about': 'Dental, aesthetic and wellness care by experienced specialists in Muwaileh, Sharjah — under one roof since 2014.',
+    'footer.quickLinks': 'Quick Links',
+    'footer.departments': 'Departments',
+    'footer.contact': 'Contact',
     'footer.visitUs': 'Visit Us',
     'footer.follow': 'Follow IJMC',
     'footer.hours': 'Working Hours',
@@ -363,6 +367,10 @@ export const ui = {
     'cta.quickText': 'احجز موعدك، أو اتصل بفريق الرعاية، أو زر صفحة التواصل للاطلاع على تفاصيل المركز.',
 
     'footer.tagline': 'لنخطّط لزيارتك القادمة.',
+    'footer.about': 'رعاية الأسنان والتجميل والعافية على يد أخصائيين ذوي خبرة في مويلح، الشارقة — تحت سقف واحد منذ عام 2014.',
+    'footer.quickLinks': 'روابط سريعة',
+    'footer.departments': 'الأقسام',
+    'footer.contact': 'تواصل معنا',
     'footer.visitUs': 'زورونا',
     'footer.follow': 'تابعونا',
     'footer.hours': 'ساعات العمل',
