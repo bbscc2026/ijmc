@@ -1,25 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap');
+/* IJ Medical Center — styles follow the IJMC Brand Guidelines (Edition 1.0).
+   Palette: mostly Paper, Sage where it counts. Alexandria for titles, Tajawal for text.
+   Square corners, no gradients or drop shadows. The dot and the line are the only ornaments. */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Tajawal:wght@400;500;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Libre Franklin', sans-serif;
-  --font-heading: 'Libre Franklin', sans-serif;
+  --font-sans: 'Tajawal', Arial, Tahoma, sans-serif;
+  --font-heading: 'Alexandria', Arial, Tahoma, sans-serif;
 }
 
 :root {
-  --brand: #8d9271;
-  --brand-50: #f1f3ea;
-  --brand-100: #e4e7d5;
-  --brand-600: #74795d;
-  --brand-700: #5d634a;
-  --brand-900: #343827;
-  --ink: #20241d;
-  --muted: #667064;
-  --paper: #f7f8f3;
+  /* Brand palette */
+  --sage: #8d9270;
+  --paper: #f7f3ed;
+  --moss: #5e6349;
+  --bark: #4d4742;
+  --ink: #241f1b;
+  --stone: #bdb4a7;
+  --peach: #f8c6a4;
+
+  /* Working tints derived from the palette */
+  --paper-deep: #efe9df;
+  --line: #e2dbd0;
+
+  /* Legacy names kept so existing classes keep working */
+  --brand: var(--sage);
+  --brand-50: var(--paper-deep);
+  --brand-100: var(--paper-deep);
+  --brand-600: var(--moss);
+  --brand-700: var(--moss);
+  --brand-900: var(--ink);
+  --muted: var(--bark);
   --panel: #ffffff;
-  --line: rgba(141, 146, 113, 0.24);
-  --shadow-soft: 0 24px 70px -46px rgba(32, 36, 29, 0.45);
-  --shadow-lift: 0 30px 76px -44px rgba(32, 36, 29, 0.56);
+  --shadow-soft: none;
+  --shadow-lift: none;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -39,413 +53,396 @@ body,
 body {
   font-family: var(--font-sans);
   color: var(--ink);
-  background:
-    linear-gradient(180deg, #f8f9f5 0%, #f1f3ea 42%, #f7f8f3 100%);
+  background: var(--paper);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(141, 146, 113, 0.28);
+  background: rgba(141, 146, 112, 0.3);
 }
 
 :focus-visible {
-  outline: 3px solid rgba(141, 146, 113, 0.42);
+  outline: 2px solid var(--moss);
   outline-offset: 3px;
 }
 
-.full-bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-}
+@layer components {
+  /* Titles never bold (brand: "size and space, never bold or capitals") */
+  .font-heading {
+    font-weight: 300;
+  }
 
-.page-shell {
-  display: grid;
-  gap: 1.75rem;
-  padding-top: 1.5rem;
-}
+  /* ---------- Layout shells ---------- */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
 
-.home-shell {
-  display: block;
-  gap: 0;
-  padding-top: 0;
-}
-
-.flat-shell {
-  display: block;
-  gap: 0;
-}
-
-.home-shell > .section-shell {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 2.5rem 0;
-  box-shadow: none;
-}
-
-.flat-shell > .section-shell {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 2.5rem 0;
-  box-shadow: none;
-}
-
-.flat-shell > .section-shell {
-  opacity: 0;
-  transform: translateY(18px);
-  animation: sectionEntrance 720ms var(--ease-out) forwards;
-}
-
-.flat-shell > .section-shell:nth-child(2) {
-  animation-delay: 90ms;
-}
-
-.section-shell {
-  border: 1px solid var(--line);
-  border-radius: 0.85rem;
-  background: rgba(255, 255, 255, 0.62);
-  padding: 1.4rem;
-  box-shadow: var(--shadow-soft);
-}
-
-@media (min-width: 640px) {
   .page-shell {
+    display: grid;
     gap: 1.75rem;
-    padding-top: 1.75rem;
+    padding-top: 1.5rem;
   }
 
   .home-shell {
-    gap: 0;
+    display: block;
     padding-top: 0;
   }
 
-  .home-shell > .section-shell {
-    padding: 3.5rem 0;
-  }
-
-  .flat-shell > .section-shell {
-    padding: 3.5rem 0;
+  .flat-shell {
+    display: block;
   }
 
   .section-shell {
-    padding: 2.15rem;
-  }
-}
-
-.btn-primary {
-  border-radius: 999px;
-  background: var(--brand-700);
-  color: #fff;
-  padding: 0.72rem 1.5rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  box-shadow: 0 16px 34px -24px rgba(93, 99, 74, 0.65);
-  transition: transform 220ms var(--ease-out), background-color 220ms ease, box-shadow 220ms ease;
-}
-
-.btn-primary:hover {
-  background: var(--brand-900);
-  box-shadow: 0 22px 42px -24px rgba(93, 99, 74, 0.78);
-  transform: translateY(-2px);
-}
-
-.btn-secondary {
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  padding: 0.72rem 1.5rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  transition: transform 220ms var(--ease-out), border-color 220ms ease, color 220ms ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--brand);
-  color: var(--brand-700);
-  transform: translateY(-2px);
-}
-
-.chip-link {
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  padding: 0.5rem 0.95rem;
-  color: #334155;
-  transition: transform 180ms var(--ease-out), border-color 180ms ease, color 180ms ease, background-color 180ms ease;
-}
-
-.chip-link:hover {
-  border-color: var(--brand);
-  background: var(--brand-50);
-  color: var(--brand-700);
-  transform: translateY(-1px);
-}
-
-.contact-card {
-  border-radius: 0.8rem;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.76);
-  padding: 0.95rem 1rem;
-  transition: transform 220ms var(--ease-out), border-color 220ms ease, background-color 220ms ease;
-}
-
-.contact-card:hover {
-  border-color: rgba(141, 146, 113, 0.48);
-  background: #fff;
-  transform: translateY(-2px);
-}
-
-.reveal {
-  opacity: 1;
-  transform: none;
-}
-
-.marquee-shell {
-  overflow: hidden;
-  border-radius: 0.95rem;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.76);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 0.65rem;
-  padding: 0.75rem;
-  animation: marqueeMove 30s linear infinite;
-}
-
-.marquee-pill {
-  border-radius: 0.65rem;
-  border: 1px solid rgba(141, 146, 113, 0.26);
-  background: #ffffff;
-  padding: 0.5rem 0.95rem;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--brand-900);
-  white-space: nowrap;
-}
-
-.faq-card {
-  border-radius: 0.85rem;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.8);
-  padding: 0.95rem 1.05rem;
-}
-
-.faq-card summary {
-  cursor: pointer;
-  list-style: none;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.faq-card summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-card p {
-  margin: 0.6rem 0 0;
-  color: #475569;
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-details summary span:last-child {
-  transform: rotate(0);
-  transition: transform 220ms var(--ease-out), color 220ms ease;
-}
-
-details[open] summary span:last-child {
-  color: var(--brand-700);
-  transform: rotate(45deg);
-}
-
-.doctor-image-frame {
-  animation: doctorCardIn 700ms ease-out forwards;
-  transform-origin: center;
-}
-
-.doctor-image-motion {
-  animation: doctorFloat 6s ease-in-out infinite;
-  transition: transform 300ms ease;
-}
-
-.doctor-image-frame:hover .doctor-image-motion {
-  transform: scale(1.02);
-}
-
-.doctor-image-caption {
-  opacity: 0;
-  animation: captionFadeIn 700ms ease-out 250ms forwards;
-}
-
-.achievement-counter {
-  box-shadow: 0 18px 42px -34px rgba(32, 36, 29, 0.5);
-  transform: translateY(0);
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-}
-
-.achievement-counter:hover {
-  border-color: rgba(141, 146, 113, 0.5);
-  box-shadow: var(--shadow-lift);
-  transform: translateY(-3px);
-}
-
-.brand-panel {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-700) 55%, var(--brand-900) 100%);
-  color: #fff;
-  box-shadow: 0 28px 70px -42px rgba(32, 36, 29, 0.72);
-}
-
-.brand-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(120deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 38%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 80px);
-  opacity: 0.42;
-}
-
-.brand-panel > :not(.absolute) {
-  position: relative;
-  z-index: 1;
-}
-
-.surface-panel {
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: var(--shadow-soft);
-}
-
-.interactive-lift {
-  transform: translateY(0);
-  transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out), border-color 300ms ease, background-color 300ms ease;
-}
-
-.interactive-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lift);
-}
-
-.philosophy-section {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.85rem;
-}
-
-.philosophy-content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.philosophy-point {
-  color: #475569;
-}
-
-.philosophy-icon {
-  display: inline-flex;
-  width: 42px;
-  height: 42px;
-}
-
-.philosophy-icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-.philosophy-point p {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 400;
-  color: #475569;
-}
-
-@media (max-width: 768px) {
-  .page-shell {
-    gap: 1rem;
-    padding-top: 1rem;
-  }
-
-  .home-shell {
-    padding-top: 0;
-  }
-
-  .home-shell > .section-shell,
-  .flat-shell > .section-shell {
+    background: transparent;
     padding: 1.75rem 0;
   }
 
-  .section-shell {
-    border-radius: 1.25rem;
-    padding: 1.05rem;
+  .flat-shell > .section-shell {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: sectionEntrance 680ms var(--ease-out) forwards;
   }
 
+  .flat-shell > .section-shell:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  @media (min-width: 640px) {
+    .page-shell {
+      padding-top: 1.75rem;
+    }
+
+    .section-shell {
+      padding: 3.5rem 0;
+    }
+  }
+
+  /* ---------- Surfaces ---------- */
+  .surface-panel {
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+
+  /* A plain Moss panel: Paper text is approved at 5.7:1 */
+  .brand-panel {
+    position: relative;
+    background: var(--moss);
+    color: var(--paper);
+  }
+
+  .brand-panel > :not(.absolute) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .interactive-lift {
+    transition: border-color 300ms ease, transform 420ms var(--ease-out);
+  }
+
+  .interactive-lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--stone);
+  }
+
+  /* Wave pattern: one even line, used as a surface and never under text */
+  .pattern-wave {
+    background-color: var(--sage);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='120' viewBox='0 0 22 120'%3E%3Cpath d='M11 0c-4 10 4 20 0 30s4 20 0 30 4 20 0 30 4 20 0 30' fill='none' stroke='%23a6ab8c' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 22px 120px;
+  }
+
+  .pattern-wave-bark {
+    background-color: var(--bark);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='120' viewBox='0 0 22 120'%3E%3Cpath d='M11 0c-4 10 4 20 0 30s4 20 0 30 4 20 0 30 4 20 0 30' fill='none' stroke='%23716a62' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 22px 120px;
+  }
+
+  /* ---------- Type roles ---------- */
+
+  /* Label: Alexandria SemiBold capitals, spaced at 0.18em, followed by the dot and the line */
+  .eyebrow-pill {
+    display: flex;
+    width: 100%;
+    max-width: 28rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--moss);
+  }
+
+  .eyebrow-pill::after {
+    content: '';
+    flex: 1;
+    min-width: 2.5rem;
+    height: 7px;
+    background:
+      radial-gradient(circle, var(--moss) 3px, transparent 3.5px) left center / 7px 7px no-repeat,
+      linear-gradient(var(--stone), var(--stone)) center / 100% 1px no-repeat;
+  }
+
+  [dir='rtl'] .eyebrow-pill::after {
+    background-position: right center, center;
+  }
+
+  .brand-label {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Display / title: Alexandria Light */
+  .section-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.85rem, 1.35rem + 2vw, 3rem);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .section-lead {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--bark);
+  }
+
+  /* The dot and the line: joins a title to its sentence */
+  .dot-line {
+    display: block;
+    height: 7px;
+    background:
+      radial-gradient(circle, currentColor 3px, transparent 3.5px) left center / 7px 7px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    opacity: 0.85;
+  }
+
+  [dir='rtl'] .dot-line {
+    background-position: right center, center;
+  }
+
+  /* ---------- Buttons and links ---------- */
   .btn-primary,
   .btn-secondary {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     justify-content: center;
-    padding: 0.7rem 1rem;
-    font-size: 0.84rem;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
 
+  .btn-primary {
+    background: var(--moss);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover {
+    background: var(--ink);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--stone);
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--moss);
+    color: var(--moss);
+  }
+
+  .chip-link {
+    border: 1px solid var(--line);
+    background: #ffffff;
+    padding: 0.45rem 0.85rem;
+    color: var(--bark);
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+
+  .chip-link:hover {
+    border-color: var(--moss);
+    color: var(--moss);
+  }
+
+  /* Arrows nudge forward on hover */
+  .dir-arrow {
+    display: inline-block;
+    transition: transform 260ms var(--ease-out);
+  }
+
+  [dir='rtl'] .dir-arrow {
+    transform: scaleX(-1);
+  }
+
+  a:hover .dir-arrow,
+  button:hover .dir-arrow {
+    transform: translateX(4px);
+  }
+
+  [dir='rtl'] a:hover .dir-arrow,
+  [dir='rtl'] button:hover .dir-arrow {
+    transform: scaleX(-1) translateX(4px);
+  }
+
+  /* ---------- Components ---------- */
   .achievement-counter {
-    padding: 1rem 0.75rem;
-    text-align: center;
+    transition: border-color 220ms ease;
   }
 
-  .achievement-counter p:first-child {
-    font-size: 1.85rem;
-    line-height: 1;
-  }
-
-  .philosophy-section {
-    min-height: auto;
-  }
-
-  .philosophy-content {
-    padding: 0;
+  .achievement-counter:hover {
+    border-color: var(--stone);
   }
 
   .philosophy-icon {
-    width: 38px;
-    height: 38px;
+    display: inline-flex;
   }
 
-  .philosophy-point h4 {
-    font-size: 1.28rem;
-    line-height: 1.2;
+  .philosophy-icon svg {
+    width: 100%;
+    height: 100%;
   }
 
-  .philosophy-point p {
-    font-size: 0.95rem;
+  /* FAQ accordion */
+  .faq-item summary {
+    list-style: none;
   }
 
-  footer form {
-    flex-direction: column;
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-toggle {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--stone);
+    color: var(--moss);
+    transition: transform 220ms var(--ease-out), background-color 220ms ease, color 220ms ease;
+  }
+
+  .faq-item[open] .faq-toggle {
+    background: var(--moss);
+    border-color: var(--moss);
+    color: var(--paper);
+    transform: rotate(45deg);
+  }
+
+  /* Ticker and marquee */
+  .marquee-shell {
+    direction: ltr;
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeMove 42s linear infinite;
+  }
+
+  .ticker-shell:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---------- Quiet motion ---------- */
+
+  /* Hero title: words rise in one by one */
+  .word-reveal {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-block: 0.06em 0.1em;
+  }
+
+  .word-reveal > span {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: wordRise 820ms var(--ease-out) forwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+  }
+
+  /* Reading-progress line under the header */
+  .scroll-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 60;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--sage);
+    pointer-events: none;
+  }
+
+  [dir='rtl'] .scroll-progress {
+    transform-origin: right;
+  }
+
+  /* Soft ring behind the floating WhatsApp button */
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--moss);
+    animation: ringPulse 2.8s ease-out infinite;
+  }
+
+  /* ---------- Arabic ---------- */
+  html[lang='ar'] body {
+    line-height: 1.7;
+  }
+
+  html[lang='ar'] * {
+    letter-spacing: 0 !important;
+  }
+
+  /* Alexandria runs at about 81% of the English size in Arabic */
+  html[lang='ar'] .section-heading {
+    font-size: clamp(1.6rem, 1.15rem + 1.7vw, 2.5rem);
+    line-height: 1.35;
+  }
+
+  html[lang='ar'] .section-lead {
+    line-height: 1.7;
+  }
+
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3 {
+    line-height: 1.35;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+/* ---------- Keyframes ---------- */
+@keyframes sectionEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -459,291 +456,39 @@ details[open] summary span:last-child {
   }
 }
 
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes sectionEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes doctorFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes doctorCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes captionFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Shared section typography */
-.eyebrow-pill {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  border-radius: 999px;
-  border: 1px solid #d8ddcd;
-  background: rgba(255, 255, 255, 0.8);
-  padding: 0.45rem 1rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--brand-700);
-}
-
-.section-heading {
-  font-family: var(--font-heading);
-  font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.section-lead {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #475569;
-}
-
-/* FAQ accordion */
-.faq-item summary {
-  list-style: none;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-toggle {
-  display: inline-flex;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1px solid #d8ddcd;
-  color: var(--brand-700);
-  transition: transform 220ms var(--ease-out), background-color 220ms ease, color 220ms ease;
-}
-
-.faq-item[open] .faq-toggle {
-  background: var(--brand-700);
-  border-color: var(--brand-700);
-  color: #fff;
-  transform: rotate(45deg);
-}
-
-/* Arabic / right-to-left */
-html[lang='ar'] {
-  --font-sans: 'Tajawal', 'Libre Franklin', sans-serif;
-  --font-heading: 'Tajawal', 'Libre Franklin', sans-serif;
-}
-
-html[lang='ar'] body {
-  font-family: var(--font-sans);
-}
-
-html[lang='ar'] * {
-  letter-spacing: 0 !important;
-}
-
-html[lang='ar'] .section-heading,
-html[lang='ar'] h1,
-html[lang='ar'] h2,
-html[lang='ar'] h3 {
-  line-height: 1.3;
-}
-
-[dir='rtl'] .dir-arrow {
-  display: inline-block;
-  transform: scaleX(-1);
-}
-
-.marquee-shell {
-  direction: ltr;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* ---------- Micro-animations ---------- */
-
-/* Hero headline: words rise in one by one */
-.word-reveal {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-block: 0.06em 0.1em;
-}
-
-.word-reveal > span {
-  display: inline-block;
-  transform: translateY(105%);
-  animation: wordRise 820ms var(--ease-out) forwards;
-  animation-delay: calc(var(--i, 0) * 70ms + 250ms);
-}
-
 @keyframes wordRise {
   to {
     transform: translateY(0);
   }
 }
 
-/* Thin reading-progress line under the header */
-.scroll-progress {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  z-index: 60;
-  height: 3px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: linear-gradient(90deg, var(--brand), var(--brand-700));
-  pointer-events: none;
-}
-
-[dir='rtl'] .scroll-progress {
-  transform-origin: right;
-}
-
-/* Soft light sweep across primary buttons */
-.btn-primary,
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.btn-primary::after,
-.btn-shine::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 700ms var(--ease-out);
-}
-
-.btn-primary:hover::after,
-.btn-shine:hover::after {
-  transform: translateX(120%);
-}
-
-/* Arrows nudge forward on hover */
-.dir-arrow {
-  display: inline-block;
-  transition: transform 260ms var(--ease-out);
-}
-
-a:hover .dir-arrow,
-button:hover .dir-arrow {
-  transform: translateX(4px);
-}
-
-[dir='rtl'] a:hover .dir-arrow,
-[dir='rtl'] button:hover .dir-arrow {
-  transform: scaleX(-1) translateX(4px);
-}
-
-/* "Live" dot on section labels */
-.eyebrow-pill::before {
-  content: '';
-  width: 0.4rem;
-  height: 0.4rem;
-  margin-inline-end: 0.55rem;
-  border-radius: 999px;
-  background: var(--brand);
-  box-shadow: 0 0 0 0 rgba(141, 146, 113, 0.55);
-  animation: livePulse 2.4s ease-out infinite;
-}
-
-@keyframes livePulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(141, 146, 113, 0.55);
-  }
-
-  70%,
-  100% {
-    box-shadow: 0 0 0 7px rgba(141, 146, 113, 0);
-  }
-}
-
-/* Pulse ring behind the floating WhatsApp button */
-.pulse-ring::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 999px;
-  background: #25d366;
-  animation: ringPulse 2.6s ease-out infinite;
-}
-
 @keyframes ringPulse {
   0% {
     transform: scale(1);
-    opacity: 0.45;
+    opacity: 0.35;
   }
 
   80%,
   100% {
-    transform: scale(1.6);
+    transform: scale(1.55);
     opacity: 0;
   }
 }
 
-/* Department ticker */
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: marqueeMove 38s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
-.ticker-shell:hover .ticker-track {
-  animation-play-state: paused;
+/* Brand icons: one colour, the dot is solid */
+.brand-icon .dot {
+  fill: currentColor;
+  stroke: none;
 }

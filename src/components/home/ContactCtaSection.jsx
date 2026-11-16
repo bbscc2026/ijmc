@@ -1,60 +1,60 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../i18n/LanguageContext'
 import useContent from '../../i18n/useContent'
+import BrandIcon from '../BrandIcon'
 
 export default function ContactCtaSection() {
   const { t } = useLanguage()
-  const { contactInfo, telLink } = useContent()
+  const { contactInfo, telLink, whatsappLink } = useContent()
 
   return (
-    <section className="section-shell reveal scroll-reveal overflow-hidden bg-[#eef0e6]">
+    <section className="section-shell reveal scroll-reveal overflow-hidden">
       <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="surface-panel rounded-[0.85rem] p-6 sm:p-8 lg:p-10">
-          <p className="eyebrow-pill bg-white">{t('cta.eyebrow')}</p>
+        <div className="surface-panel p-6 sm:p-8 lg:p-10">
+          <p className="eyebrow-pill">{t('cta.eyebrow')}</p>
           <h2 className="section-heading mt-5">{t('cta.title')}</h2>
           <p className="section-lead mt-5 max-w-xl">
             {t('cta.text')}
           </p>
-          <dl className="mt-8 grid gap-4 border-t border-[#dfe3d4] pt-6 text-sm sm:grid-cols-2">
+          <dl className="mt-8 grid gap-4 border-t border-[#E2DBD0] pt-6 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('cta.callUs')}</dt>
-              <dd className="mt-1.5 text-[0.98rem] text-[#20241d]">
-                <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="inline-block py-1.5 hover:text-[#5d634a]">{contactInfo.phonePrimary}</a>
+              <dt className="brand-label text-[#5E6349]">{t('cta.callUs')}</dt>
+              <dd className="mt-1.5 text-[0.98rem] text-[#241F1B]">
+                <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="inline-block py-1.5 hover:text-[#5E6349]">{contactInfo.phonePrimary}</a>
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('cta.email')}</dt>
-              <dd className="mt-1.5 text-[0.98rem] text-[#20241d]">
-                <a href={`mailto:${contactInfo.email}`} className="inline-block py-1.5 hover:text-[#5d634a]">{contactInfo.email}</a>
+              <dt className="brand-label text-[#5E6349]">{t('cta.email')}</dt>
+              <dd className="mt-1.5 text-[0.98rem] text-[#241F1B]">
+                <a href={`mailto:${contactInfo.email}`} className="inline-block py-1.5 hover:text-[#5E6349]">{contactInfo.email}</a>
               </dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('cta.visitUs')}</dt>
-              <dd className="mt-1.5 text-[0.98rem] text-[#20241d]">{contactInfo.location}</dd>
+              <dt className="brand-label text-[#5E6349]">{t('cta.visitUs')}</dt>
+              <dd className="mt-1.5 text-[0.98rem] text-[#241F1B]">{contactInfo.location}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="brand-panel group relative flex min-h-[360px] flex-col justify-end overflow-hidden rounded-[0.85rem] p-6 text-white sm:p-8 lg:p-10">
-          <img
-            src="/images/ijmc/clinic-exterior-wide.webp"
-            alt={t('brand.name')}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 rtl:-scale-x-100 bg-[linear-gradient(124deg,rgba(32,36,29,0.87),rgba(93,99,74,0.64)_56%,rgba(141,146,113,0.2))] transition-colors group-hover:bg-[linear-gradient(124deg,rgba(32,36,29,0.78),rgba(93,99,74,0.48)_58%,rgba(141,146,113,0.17))]" />
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.08)_0_1px,transparent_1px_90px)] opacity-20" />
-          <div className="relative z-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.13em] text-white/70">{t('cta.quickActions')}</p>
-            <p className="mt-4 text-[1.02rem] leading-relaxed text-white/84">
-              {t('cta.quickText')}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact" className="inline-flex w-full justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#343827] transition hover:-translate-y-0.5 hover:bg-[#f1f3ea] sm:w-auto">
-                {t('cta.getStarted')}
-              </Link>
-              <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="inline-flex w-full justify-center rounded-full border border-white/40 bg-white/8 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/14 sm:w-auto">
-                {contactInfo.phonePrimary}
+        <div className="flex flex-col">
+          <div className="pattern-wave h-24 sm:h-32" aria-hidden="true" />
+          <div className="brand-panel flex flex-1 flex-col justify-center p-6 sm:p-8 lg:p-10">
+            <BrandIcon name="message" className="h-9 w-9 text-[#F7F3ED]" />
+            <h3 className="mt-5 font-heading text-[1.9rem] font-light leading-tight text-[#F7F3ED]">{t('cta.whatsappTitle')}</h3>
+            <span className="dot-line mt-5 max-w-xs text-[#F7F3ED]" aria-hidden="true" />
+            <p className="mt-4 max-w-md text-[1rem] leading-relaxed text-[#F7F3ED]/90">{t('cta.whatsappText')}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href={whatsappLink(t('msg.bookGeneral'))}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center bg-[#F7F3ED] px-6 text-sm font-medium text-[#241F1B] transition hover:bg-white"
+              >
+                {t('cta.messageUs')}
               </a>
+              <Link to="/contact" className="inline-flex min-h-11 items-center border border-[#F7F3ED]/50 px-6 text-sm font-medium text-[#F7F3ED] transition hover:border-[#F7F3ED]">
+                {t('cta.contactUs')}
+              </Link>
             </div>
           </div>
         </div>

@@ -47,10 +47,13 @@ export const ui = {
     'msg.bookDoctor': 'Hello, I would like to book a consultation with {name}.',
 
     'hero.eyebrow': 'IJ Medical Center · Sharjah',
-    'hero.title': 'Dental, Aesthetic & Wellness Care in Sharjah',
-    'hero.text':
-      'Dentistry, orthodontics, cosmetology, dermatology, laser, cupping, massage and spa — delivered by experienced specialists under one roof since 2014.',
+    'hero.title': 'You see the plan before we start.',
+    'hero.text': 'Dental, skin and aesthetic care in Muwaileh, Sharjah.',
     'hero.rating': '{score} rating from {count} reviews on Google',
+    'hero.way.dentistry': 'General, children and emergency care.',
+    'hero.way.veneers': 'Designed on screen first.',
+    'hero.way.dermatology': 'Consultation and treatment.',
+    'hero.way.laser': 'Hair removal and skin.',
 
     'about.eyebrow': 'About the Clinic',
     'about.title': 'Comprehensive care using advanced technology & a patient-first approach.',
@@ -139,6 +142,9 @@ export const ui = {
     'cta.visitUs': 'Visit Us',
     'cta.quickActions': 'Quick Actions',
     'cta.quickText': 'Book your appointment, call our care team, or visit the contact page for full clinic details.',
+    'cta.whatsappTitle': 'Message us on WhatsApp.',
+    'cta.whatsappText': 'Ask a question or book your visit. One message is enough.',
+    'cta.messageUs': 'Message us',
 
     'footer.tagline': 'Let’s plan your next visit.',
     'footer.about': 'Dental, aesthetic and wellness care by experienced specialists in Muwaileh, Sharjah — under one roof since 2014.',
@@ -278,10 +284,13 @@ export const ui = {
     'msg.bookDoctor': 'مرحبًا، أرغب في حجز استشارة مع {name}.',
 
     'hero.eyebrow': 'مركز آي جي الطبي · الشارقة',
-    'hero.title': 'رعاية الأسنان والتجميل والعافية في الشارقة',
-    'hero.text':
-      'طب الأسنان وتقويمها، والتجميل، والأمراض الجلدية، والليزر، والحجامة، والمساج، والسبا — يقدّمها أخصائيون ذوو خبرة تحت سقف واحد منذ عام 2014.',
+    'hero.title': 'تشوف خطّتك قبل ما نبدأ.',
+    'hero.text': 'رعاية الأسنان والبشرة والتجميل في مويلح، الشارقة.',
     'hero.rating': 'تقييم {score} من {count} مراجعة على Google',
+    'hero.way.dentistry': 'رعاية عامة وللأطفال والحالات الطارئة.',
+    'hero.way.veneers': 'تُصمَّم على الشاشة أولاً.',
+    'hero.way.dermatology': 'استشارة وعلاج.',
+    'hero.way.laser': 'إزالة الشعر والبشرة.',
 
     'about.eyebrow': 'عن المركز',
     'about.title': 'رعاية متكاملة بأحدث التقنيات ونهج يضع المريض أولًا.',
@@ -365,6 +374,9 @@ export const ui = {
     'cta.visitUs': 'زورونا',
     'cta.quickActions': 'إجراءات سريعة',
     'cta.quickText': 'احجز موعدك، أو اتصل بفريق الرعاية، أو زر صفحة التواصل للاطلاع على تفاصيل المركز.',
+    'cta.whatsappTitle': 'راسلنا على واتساب.',
+    'cta.whatsappText': 'اسأل سؤالك أو احجز زيارتك. رسالة واحدة تكفي.',
+    'cta.messageUs': 'راسلنا',
 
     'footer.tagline': 'لنخطّط لزيارتك القادمة.',
     'footer.about': 'رعاية الأسنان والتجميل والعافية على يد أخصائيين ذوي خبرة في مويلح، الشارقة — تحت سقف واحد منذ عام 2014.',

@@ -36,18 +36,18 @@ export default function FloatingContact() {
         target="_blank"
         rel="noreferrer"
         aria-label={t('cta.chatWhatsApp')}
-        className="pulse-ring group fixed bottom-6 end-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:bg-[#1ebe5b] md:inline-flex"
+        className="pulse-ring group fixed bottom-6 end-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#5E6349] text-white transition hover:-translate-y-0.5 hover:bg-[#241F1B] md:inline-flex"
       >
         <WhatsAppIcon className="h-7 w-7" />
-        <span className="pointer-events-none absolute end-full me-3 whitespace-nowrap rounded-full bg-[#20241d] px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition group-hover:opacity-100">
+        <span className="pointer-events-none absolute end-full me-3 whitespace-nowrap bg-[#241F1B] px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition group-hover:opacity-100">
           {t('cta.chatWhatsApp')}
         </span>
       </a>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#dfe3d4] bg-white/95 p-2 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#E2DBD0] bg-white/95 p-2 backdrop-blur md:hidden">
         <a
           href={telLink(contactInfo.phonePrimary)}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#d8ddcd] bg-white py-3 text-sm font-semibold text-[#343827]"
+          className="inline-flex items-center justify-center gap-2 border border-[#E2DBD0] bg-white py-3 text-sm font-semibold text-[#241F1B]"
         >
           <PhoneIcon />
           {t('cta.call')}
@@ -56,7 +56,7 @@ export default function FloatingContact() {
           href={chatUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1c8a47] py-3 text-sm font-semibold text-white"
+          className="inline-flex items-center justify-center gap-2 bg-[#5E6349] py-3 text-sm font-semibold text-white"
         >
           <WhatsAppIcon className="h-5 w-5" />
           {t('cta.whatsapp')}

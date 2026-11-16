@@ -1,26 +1,34 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../i18n/LanguageContext'
 import useContent from '../../i18n/useContent'
+import BrandIcon, { departmentIcon } from '../BrandIcon'
+
+// Brand guidelines p77–78: one split banner (title, one sentence, one button), then four ways in.
+const waysIn = [
+  { slug: 'dentistry', key: 'hero.way.dentistry' },
+  { slug: 'veneers', key: 'hero.way.veneers' },
+  { slug: 'dermatology', key: 'hero.way.dermatology' },
+  { slug: 'laser', key: 'hero.way.laser' },
+]
 
 export default function HeroSection() {
   const { t } = useLanguage()
-  const { clinicReview, whatsappLink } = useContent()
+  const { getDepartment, whatsappLink } = useContent()
 
   return (
-    <section className="reveal full-bleed relative -mt-[1px] overflow-hidden">
-      <img
-        src="/images/ijmc/clinic-reception.webp"
-        alt={t('about.gallery2')}
-        className="hero-media h-[680px] w-full object-cover sm:h-[660px] md:h-[720px]"
-      />
-      <div className="absolute inset-0 rtl:-scale-x-100 bg-[linear-gradient(118deg,rgba(32,36,29,0.88),rgba(93,99,74,0.58)_56%,rgba(141,146,113,0.24))]" />
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.08)_0_1px,transparent_1px_96px)] opacity-20" />
+    <section className="full-bleed">
+      <div className="grid md:min-h-[560px] md:grid-cols-[1.05fr_1fr] lg:min-h-[620px]">
+        <div className="relative h-[300px] overflow-hidden sm:h-[380px] md:order-2 md:h-auto">
+          <img
+            src="/images/ijmc/clinic-reception.webp"
+            alt={t('about.gallery2')}
+            className="hero-media absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
 
-      <div className="absolute inset-0 flex items-end md:items-center">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="hero-copy w-full pb-12 pt-32 sm:max-w-3xl md:pb-0">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#eef0e6]">{t('hero.eyebrow')}</p>
-            <h1 className="max-w-3xl font-heading text-[2.35rem] leading-[1.08] text-white md:text-[4.2rem]">
+        <div className="flex items-center bg-[#8D9270] px-4 py-12 sm:px-6 md:py-16 md:ps-[max(1.5rem,calc((100vw-80rem)/2+2rem))] md:pe-12 lg:pe-16">
+          <div className="hero-copy w-full max-w-xl">
+            <h1 className="font-heading text-[2.4rem] font-light leading-[1.12] text-[#F7F3ED] sm:text-5xl lg:text-[4.1rem]">
               {t('hero.title')
                 .split(' ')
                 .map((word, index) => (
@@ -30,23 +38,35 @@ export default function HeroSection() {
                 ))
                 .reduce((acc, word, index) => (index ? [...acc, ' ', word] : [word]), [])}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/86">{t('hero.text')}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={whatsappLink(t('msg.bookGeneral'))} target="_blank" rel="noreferrer" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#343827] shadow-[0_18px_38px_-28px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:bg-[#f1f3ea]">
-                {t('cta.bookAppointment')}
-              </a>
-              <Link to="/services" className="rounded-full border border-white/45 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/16">
-                {t('cta.exploreServices')}
-              </Link>
-            </div>
-            <a href={clinicReview.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 py-2 text-sm text-white/80 transition hover:text-white">
-              <span className="tracking-[0.12em] text-[#e9d9a6]">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span>
-                {t('hero.rating', { score: clinicReview.score, count: clinicReview.count })}
-              </span>
+            <span className="dot-line mt-7 max-w-md text-[#F7F3ED]" aria-hidden="true" />
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#241F1B] sm:text-lg">{t('hero.text')}</p>
+            <a
+              href={whatsappLink(t('msg.bookGeneral'))}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex min-h-11 items-center bg-[#F7F3ED] px-6 text-sm font-medium text-[#241F1B] transition hover:bg-white"
+            >
+              {t('cta.bookConsultation')}
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-6 px-4 py-8 sm:px-6 md:grid-cols-4 md:gap-8 md:py-10 lg:px-8">
+        {waysIn.map((way) => {
+          const department = getDepartment(way.slug)
+          return (
+            <Link key={way.slug} to={`/services/${way.slug}`} className="group flex items-start gap-3 border-t border-[#BDB4A7] pt-4">
+              <BrandIcon name={departmentIcon[way.slug]} className="h-7 w-7 shrink-0 text-[#5E6349]" />
+              <span>
+                <span className="block font-heading text-base font-medium text-[#241F1B] transition group-hover:text-[#5E6349]">
+                  {department?.name}
+                </span>
+                <span className="mt-0.5 block text-sm leading-snug text-[#4D4742]">{t(way.key)}</span>
+              </span>
+            </Link>
+          )
+        })}
       </div>
     </section>
   )

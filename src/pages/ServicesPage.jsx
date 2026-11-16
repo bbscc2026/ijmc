@@ -20,7 +20,6 @@ export default function ServicesPage() {
           eyebrow={t('services.eyebrow')}
           title={t('services.pageTitle')}
           subtitle={servicesIntro}
-          heightClass="h-[300px] md:h-[400px]"
         />
       </section>
 
@@ -31,8 +30,8 @@ export default function ServicesPage() {
           {departmentCategories.map((category) => (
             <div key={category.key}>
               <div className="mb-5 flex items-center gap-4">
-                <h3 className="font-heading text-2xl text-[#20241d]">{category.label}</h3>
-                <span className="h-px flex-1 bg-[#d8ddcd]" />
+                <h3 className="font-heading text-2xl text-[#241F1B]">{category.label}</h3>
+                <span className="h-px flex-1 bg-[#E2DBD0]" />
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {departments
@@ -41,9 +40,9 @@ export default function ServicesPage() {
                     <Link
                       key={department.slug}
                       to={`/services/${department.slug}`}
-                      className="group interactive-lift flex flex-col overflow-hidden rounded-[0.85rem] border border-[#d8ddcd] bg-white shadow-[0_16px_34px_-30px_rgba(32,36,29,0.35)]"
+                      className="group interactive-lift flex flex-col overflow-hidden border border-[#E2DBD0] bg-white"
                     >
-                      <div className="aspect-[16/9] overflow-hidden bg-[#f1f3ea]">
+                      <div className="aspect-[16/9] overflow-hidden bg-[#EFE9DF]">
                         <img
                           src={department.image}
                           alt={department.name}
@@ -52,9 +51,9 @@ export default function ServicesPage() {
                         />
                       </div>
                       <div className="flex flex-1 flex-col p-6">
-                        <h4 className="font-heading text-2xl text-[#20241d]">{department.name}</h4>
-                        <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-slate-600">{department.summary}</p>
-                        <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a] transition-colors group-hover:text-[#20241d]">
+                        <h4 className="font-heading text-2xl text-[#241F1B]">{department.name}</h4>
+                        <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-[#4D4742]">{department.summary}</p>
+                        <span className="mt-5 inline-flex items-center gap-2 brand-label text-[#5E6349] transition-colors group-hover:text-[#241F1B]">
                           {t('cta.viewDepartment')} <span className="dir-arrow" aria-hidden="true">&rarr;</span>
                         </span>
                       </div>

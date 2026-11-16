@@ -66,11 +66,11 @@ function AnimatedAchievement({ value, label }) {
   }, [endValue])
 
   return (
-    <article ref={statRef} className="achievement-counter stagger-item rounded-[0.85rem] border border-[#d8ddcd] bg-white p-4">
-      <p className="font-heading text-3xl text-[#5d634a]">
+    <article ref={statRef} className="achievement-counter stagger-item border border-[#E2DBD0] bg-white p-4">
+      <p className="font-heading text-3xl text-[#5E6349]">
         {count.toLocaleString()}{suffix}
       </p>
-      <p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
+      <p className="brand-label mt-1 text-[#5E6349]">{label}</p>
     </article>
   )
 }
@@ -96,20 +96,20 @@ export default function DoctorIntroSection() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.55fr_0.45fr]">
-        <div className="surface-panel flex flex-col justify-center rounded-[0.85rem] p-5 sm:p-8 lg:p-12">
-          <p className="mb-6 text-sm font-bold uppercase tracking-[0.15em] text-[#5d634a]">
+        <div className="surface-panel flex flex-col justify-center p-5 sm:p-8 lg:p-12">
+          <p className="mb-6 brand-label text-[#5E6349]">
             {t('doctorIntro.label')}
           </p>
 
-          <p className="text-[1.05rem] leading-relaxed text-slate-700">
+          <p className="text-[1.05rem] leading-relaxed text-[#4D4742]">
             {t('doctorIntro.p1')}
           </p>
 
-          <p className="mt-4 text-[1.05rem] leading-relaxed text-slate-700">
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-[#4D4742]">
             {t('doctorIntro.p2')}
           </p>
 
-          <p className="mt-6 rounded-[0.85rem] border border-[#d8ddcd] bg-[#f7f8f3] p-5 text-base font-medium leading-relaxed text-[#20241d] shadow-sm sm:mt-8 sm:p-6 sm:text-[1.05rem]">
+          <p className="mt-6 border border-[#E2DBD0] bg-[#F7F3ED] p-5 text-base font-medium leading-relaxed text-[#241F1B] sm:mt-8 sm:p-6 sm:text-[1.05rem]">
             {t('doctorIntro.quote')}
           </p>
 
@@ -119,7 +119,7 @@ export default function DoctorIntroSection() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="interactive-lift relative min-h-[320px] overflow-hidden rounded-[0.85rem] bg-[#e9ebe3] sm:min-h-[430px] lg:min-h-[460px]">
+          <div className="interactive-lift relative min-h-[320px] overflow-hidden bg-[#EFE9DF] sm:min-h-[430px] lg:min-h-[460px]">
             <img
               src="/images/ijmc/doctor-fatima.webp"
               alt={t('doctorIntro.caption')}
@@ -127,7 +127,7 @@ export default function DoctorIntroSection() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(32,36,29,0.24))]" />
           </div>
-          <p className="text-center text-sm font-semibold uppercase tracking-wider text-[#5d634a]">{t('doctorIntro.caption')}</p>
+          <p className="text-center brand-label text-[#5E6349]">{t('doctorIntro.caption')}</p>
         </div>
       </div>
 

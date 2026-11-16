@@ -13,7 +13,7 @@ const pageLinks = [
 ]
 
 function ColumnTitle({ children }) {
-  return <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-white">{children}</h3>
+  return <h3 className="brand-label text-[#F8C6A4]">{children}</h3>
 }
 
 const linkClass = 'inline-block py-1 text-sm text-white/70 transition hover:text-white'
@@ -23,11 +23,11 @@ export default function SiteFooter() {
   const { departments, contactInfo, socialLinks, clinicReview, workingHours, telLink, whatsappLink } = useContent()
 
   return (
-    <footer className="bg-[#2c3023] text-white">
+    <footer className="bg-[#4D4742] text-[#F7F3ED]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_0.7fr_1fr_1.2fr] lg:gap-12 lg:px-8 lg:py-16">
         {/* Brand */}
         <div>
-          <Link to="/" className="inline-flex rounded-xl bg-white px-4 py-2.5">
+          <Link to="/" className="inline-flex bg-white px-4 py-2.5">
             <img src="/images/ijmc/logo-ijmc.png" alt={t('brand.name')} className="h-10 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">{t('footer.about')}</p>
@@ -39,7 +39,7 @@ export default function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={link.name}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-white hover:bg-white hover:text-[#2c3023]"
+                className="inline-flex h-10 w-10 items-center justify-center border border-white/25 text-white/80 transition hover:border-white hover:bg-white hover:text-[#4D4742]"
               >
                 <SocialIcon name={link.name} />
               </a>
@@ -51,7 +51,7 @@ export default function SiteFooter() {
             rel="noreferrer"
             className="mt-6 inline-flex items-center gap-2 py-1 text-sm text-white/70 transition hover:text-white"
           >
-            <span className="tracking-[0.1em] text-[#e9d9a6]">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span className="tracking-[0.1em] text-[#F8C6A4]">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
             {t('footer.reviewLine', { score: clinicReview.score, count: clinicReview.count })}
           </a>
         </div>
@@ -91,7 +91,7 @@ export default function SiteFooter() {
               <a href={`mailto:${contactInfo.email}`} className="w-fit py-1 transition hover:text-white">{contactInfo.email}</a>
             </li>
             <li className="border-t border-white/10 pt-4">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-white">{t('footer.hours')}</p>
+              <p className="brand-label text-[#F8C6A4]">{t('footer.hours')}</p>
               {workingHours.map((item) => (
                 <p key={item.day} className="mt-2 flex justify-between gap-4">
                   <span>{item.day}</span>
@@ -104,7 +104,7 @@ export default function SiteFooter() {
             href={whatsappLink(t('msg.bookGeneral'))}
             target="_blank"
             rel="noreferrer"
-            className="btn-shine mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#2c3023] transition hover:bg-[#f1f3ea]"
+            className="mt-6 inline-flex min-h-11 items-center bg-[#F7F3ED] px-6 text-sm font-medium text-[#241F1B] transition hover:bg-white"
           >
             {t('cta.bookAppointment')}
           </a>

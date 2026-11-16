@@ -40,13 +40,12 @@ export default function ServiceDetailPage() {
           eyebrow={category?.label}
           title={department.name}
           subtitle={department.summary}
-          heightClass="h-[320px] md:h-[420px]"
         >
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={bookingLink} target="_blank" rel="noreferrer" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#343827] transition hover:-translate-y-0.5 hover:bg-[#f1f3ea]">
+            <a href={bookingLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center bg-[#F7F3ED] px-6 text-sm font-medium text-[#241F1B] transition hover:bg-white">
               {t('cta.bookAppointment')}
             </a>
-            <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="rounded-full border border-white/45 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/16">
+            <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="inline-flex min-h-11 items-center border border-[#241F1B]/40 px-6 text-sm font-medium text-[#241F1B] transition hover:border-[#241F1B]">
               {contactInfo.phonePrimary}
             </a>
           </div>
@@ -56,7 +55,7 @@ export default function ServiceDetailPage() {
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
           <div className="grid gap-6">
-            <article className="surface-panel rounded-[0.85rem] p-6 sm:p-8 lg:p-10">
+            <article className="surface-panel p-6 sm:p-8 lg:p-10">
               <p className="eyebrow-pill">{t('detail.overview')}</p>
               <h2 className="section-heading mt-5">{t('detail.about', { name: department.name })}</h2>
               <div className="mt-5 grid gap-4">
@@ -67,16 +66,16 @@ export default function ServiceDetailPage() {
             </article>
 
             {department.treatments.length > 0 && (
-              <article className="surface-panel rounded-[0.85rem] p-6 sm:p-8 lg:p-10">
+              <article className="surface-panel p-6 sm:p-8 lg:p-10">
                 <SectionTitle eyebrow={t('detail.treatments')} title={department.treatmentsTitle ?? t('detail.ourTreatments')} text={department.treatmentsIntro} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   {department.treatments.map((treatment, index) => (
-                    <div key={treatment.name} className="interactive-lift rounded-[0.85rem] border border-[#d8ddcd] bg-white p-4 sm:p-6">
-                      <p className="text-sm font-light text-[#8d9271]">{String(index + 1).padStart(2, '0')}</p>
-                      <h3 className="mt-1 font-heading text-lg sm:mt-2 sm:text-xl text-[#20241d]">{treatment.name}</h3>
-                      <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-600">{treatment.text}</p>
+                    <div key={treatment.name} className="interactive-lift border border-[#E2DBD0] bg-white p-4 sm:p-6">
+                      <p className="text-sm font-light text-[#8D9270]">{String(index + 1).padStart(2, '0')}</p>
+                      <h3 className="mt-1 font-heading text-lg sm:mt-2 sm:text-xl text-[#241F1B]">{treatment.name}</h3>
+                      <p className="mt-2 text-[0.95rem] leading-relaxed text-[#4D4742]">{treatment.text}</p>
                       {treatment.note && (
-                        <p className="mt-3 inline-flex rounded-full bg-[#f1f3ea] px-3 py-1 text-xs font-semibold text-[#5d634a]">
+                        <p className="mt-3 inline-flex bg-[#EFE9DF] px-3 py-1 text-xs font-semibold text-[#5E6349]">
                           {treatment.note}
                         </p>
                       )}
@@ -87,13 +86,13 @@ export default function ServiceDetailPage() {
             )}
 
             {department.list.length > 0 && (
-              <article className="brand-panel rounded-[0.85rem] p-6 text-white sm:p-8 lg:p-10">
-                <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">{department.name}</p>
+              <article className="brand-panel p-6 text-white sm:p-8 lg:p-10">
+                <p className="brand-label text-white/70">{department.name}</p>
                 <h2 className="mt-3 font-heading text-3xl leading-tight md:text-4xl">{department.listTitle}</h2>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {department.list.map((item) => (
-                    <li key={item} className="flex items-center gap-3 rounded-[0.65rem] border border-white/20 bg-white/8 px-4 py-3 text-[0.95rem]">
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#5d634a]">
+                    <li key={item} className="flex items-center gap-3 border border-white/20 bg-white/8 px-4 py-3 text-[0.95rem]">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#5E6349]">
                         <CheckIcon />
                       </span>
                       {item}
@@ -106,16 +105,16 @@ export default function ServiceDetailPage() {
 
           <aside className="grid gap-4 lg:sticky lg:top-28">
             {doctor && (
-              <article className="surface-panel grid grid-cols-[104px_1fr] overflow-hidden rounded-[0.85rem] sm:grid-cols-[160px_1fr] lg:block">
-                <div className="h-full overflow-hidden bg-[#e9ebe3] lg:aspect-[4/3] lg:h-auto">
+              <article className="surface-panel grid grid-cols-[104px_1fr] overflow-hidden sm:grid-cols-[160px_1fr] lg:block">
+                <div className="h-full overflow-hidden bg-[#EFE9DF] lg:aspect-[4/3] lg:h-auto">
                   <img src={doctor.image} alt={doctor.name} className="h-full w-full object-cover object-top" />
                 </div>
                 <div className="p-4 sm:p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('detail.askDoctor')}</p>
-                  <h3 className="mt-1 font-heading text-xl text-[#20241d] sm:mt-2 sm:text-2xl">
-                    <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5d634a]">{doctor.name}</Link>
+                  <p className="brand-label text-[#5E6349]">{t('detail.askDoctor')}</p>
+                  <h3 className="mt-1 font-heading text-xl text-[#241F1B] sm:mt-2 sm:text-2xl">
+                    <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5E6349]">{doctor.name}</Link>
                   </h3>
-                  <p className="text-sm text-slate-600">{doctor.focus}</p>
+                  <p className="text-sm text-[#4D4742]">{doctor.focus}</p>
                   <a
                     href={whatsappLink(t('msg.bookDoctor', { name: doctor.name }))}
                     target="_blank"
@@ -128,16 +127,16 @@ export default function ServiceDetailPage() {
               </article>
             )}
 
-            <nav aria-label={t('detail.allDepartments')} className="surface-panel hidden rounded-[0.85rem] p-5 lg:block">
-              <p className="px-2 text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{t('detail.allDepartments')}</p>
+            <nav aria-label={t('detail.allDepartments')} className="surface-panel hidden p-5 lg:block">
+              <p className="px-2 brand-label text-[#5E6349]">{t('detail.allDepartments')}</p>
               <ul className="mt-3 grid gap-1">
                 {departments.map((item) => (
                   <li key={item.slug}>
                     <NavLink
                       to={`/services/${item.slug}`}
                       className={({ isActive }) =>
-                        `flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition ${
-                          isActive ? 'bg-[#5d634a] text-white' : 'text-slate-700 hover:bg-[#f1f3ea] hover:text-[#5d634a]'
+                        `flex items-center justify-between px-3 py-2 text-sm font-medium transition ${
+                          isActive ? 'bg-[#5E6349] text-white' : 'text-[#4D4742] hover:bg-[#EFE9DF] hover:text-[#5E6349]'
                         }`
                       }
                     >
@@ -149,8 +148,8 @@ export default function ServiceDetailPage() {
               </ul>
             </nav>
 
-            <article className="brand-panel rounded-[0.85rem] p-6 text-white">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">{t('detail.needHelp')}</p>
+            <article className="brand-panel p-6 text-white">
+              <p className="brand-label text-white/70">{t('detail.needHelp')}</p>
               <a href={telLink(contactInfo.phonePrimary)} dir="ltr" className="mt-3 inline-block font-heading text-2xl">
                 {contactInfo.phonePrimary}
               </a>
@@ -162,7 +161,7 @@ export default function ServiceDetailPage() {
                   </li>
                 ))}
               </ul>
-              <Link to="/contact" className="mt-5 inline-flex text-xs font-bold uppercase tracking-[0.15em] text-white/80 transition hover:text-white">
+              <Link to="/contact" className="mt-5 inline-flex brand-label text-white/80 transition hover:text-white">
                 {t('detail.contactDetails')} <span className="dir-arrow ms-2" aria-hidden="true">&rarr;</span>
               </Link>
             </article>

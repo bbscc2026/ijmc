@@ -20,7 +20,6 @@ export default function SpecialistsPage() {
           eyebrow={t('specialistsPage.eyebrow')}
           title={t('specialistsPage.title')}
           subtitle={t('specialistsPage.subtitle')}
-          heightClass="h-[300px] md:h-[400px]"
         />
       </section>
 
@@ -32,8 +31,8 @@ export default function SpecialistsPage() {
             const doctorDepartments = departments.filter((department) => department.doctor === doctor.slug)
 
             return (
-              <article key={doctor.slug} className="interactive-lift flex flex-col overflow-hidden rounded-[0.85rem] border border-[#d8ddcd] bg-white">
-                <Link to={`/specialists/${doctor.slug}`} className="group block aspect-[4/3.4] overflow-hidden bg-[#e9ebe3]">
+              <article key={doctor.slug} className="interactive-lift flex flex-col overflow-hidden border border-[#E2DBD0] bg-white">
+                <Link to={`/specialists/${doctor.slug}`} className="group block aspect-[4/3.4] overflow-hidden bg-[#EFE9DF]">
                   <img
                     src={doctor.image}
                     alt={doctor.name}
@@ -42,14 +41,14 @@ export default function SpecialistsPage() {
                   />
                 </Link>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#5d634a]">{doctor.focus}</p>
-                  <h2 className="mt-2 font-heading text-2xl text-[#20241d]">
-                    <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5d634a]">{doctor.name}</Link>
+                  <p className="brand-label text-[#5E6349]">{doctor.focus}</p>
+                  <h2 className="mt-2 font-heading text-2xl text-[#241F1B]">
+                    <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5E6349]">{doctor.name}</Link>
                   </h2>
-                  <ul className="mt-4 grid gap-2 border-t border-[#dfe3d4] pt-4 text-[0.95rem] text-slate-600">
+                  <ul className="mt-4 grid gap-2 border-t border-[#E2DBD0] pt-4 text-[0.95rem] text-[#4D4742]">
                     {doctor.treatments.map((item) => (
                       <li key={item} className="flex gap-2.5">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8d9271]" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8D9270]" />
                         {item}
                       </li>
                     ))}

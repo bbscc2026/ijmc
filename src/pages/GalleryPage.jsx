@@ -42,14 +42,13 @@ export default function GalleryPage() {
           eyebrow={t('galleryPage.eyebrow')}
           title={t('galleryPage.title')}
           subtitle={t('galleryPage.subtitle')}
-          heightClass="h-[300px] md:h-[400px]"
         />
       </section>
 
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle eyebrow={t('results.eyebrow')} title={t('results.treatmentResults')} />
-          <div role="tablist" aria-label={t('galleryPage.filter')} className="mb-6 grid w-full grid-cols-3 gap-1 rounded-xl border border-[#dfe3d4] bg-[#f5f6f1] p-1 text-xs font-semibold sm:mb-8 sm:inline-flex sm:w-fit sm:text-sm">
+          <div role="tablist" aria-label={t('galleryPage.filter')} className="mb-6 grid w-full grid-cols-3 gap-1 border border-[#E2DBD0] bg-[#F7F3ED] p-1 text-xs font-semibold sm:mb-8 sm:inline-flex sm:w-fit sm:text-sm">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
@@ -59,8 +58,8 @@ export default function GalleryPage() {
                 onClick={() => setActiveTab(tab.key)}
                 className={
                   activeTab === tab.key
-                    ? 'rounded-lg bg-[#5d634a] px-2 py-2.5 text-white shadow-[0_12px_28px_-20px_rgba(93,99,74,0.9)] sm:px-4 sm:py-2'
-                    : 'rounded-lg px-2 py-2.5 text-slate-600 transition hover:bg-white hover:text-[#5d634a] sm:px-4 sm:py-2'
+                    ? 'bg-[#5E6349] px-2 py-2.5 text-white sm:px-4 sm:py-2'
+                    : 'px-2 py-2.5 text-[#4D4742] transition hover:bg-white hover:text-[#5E6349] sm:px-4 sm:py-2'
                 }
               >
                 {t(tab.labelKey)}
@@ -75,14 +74,14 @@ export default function GalleryPage() {
               key={item.image}
               type="button"
               onClick={() => setLightbox(item)}
-              className="group interactive-lift overflow-hidden rounded-[0.85rem] border border-[#d8ddcd] bg-white"
+              className="group interactive-lift overflow-hidden border border-[#E2DBD0] bg-white"
               aria-label={t('results.open', { label: item.label })}
             >
               <img src={item.image} alt={item.label} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             </button>
           ))}
         </div>
-        <p className="mt-5 text-sm text-slate-500">{t('results.disclaimer')}</p>
+        <p className="mt-5 text-sm text-[#6B635B]">{t('results.disclaimer')}</p>
       </section>
 
       <section className="section-shell reveal overflow-hidden bg-transparent">
@@ -93,7 +92,7 @@ export default function GalleryPage() {
               key={item.image}
               type="button"
               onClick={() => setLightbox(item)}
-              className="group relative overflow-hidden rounded-[0.85rem] text-start"
+              className="group relative overflow-hidden text-start"
               aria-label={t('results.open', { label: item.label })}
             >
               <img src={item.image} alt={item.label} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -111,13 +110,13 @@ export default function GalleryPage() {
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.label}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#20241d]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#241F1B]/85 p-4 backdrop-blur-sm"
           onClick={() => setLightbox(null)}
         >
           <button
             type="button"
             aria-label={t('galleryPage.close')}
-            className="absolute end-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#343827]"
+            className="absolute end-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#241F1B]"
             onClick={() => setLightbox(null)}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -127,7 +126,7 @@ export default function GalleryPage() {
           <img
             src={lightbox.image}
             alt={lightbox.label}
-            className="max-h-[88vh] max-w-full rounded-[0.85rem] object-contain shadow-2xl"
+            className="max-h-[88vh] max-w-full object-contain"
             onClick={(event) => event.stopPropagation()}
           />
         </div>

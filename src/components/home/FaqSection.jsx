@@ -18,18 +18,18 @@ export default function FaqSection({ faqs: faqsProp, eyebrow, title, text }) {
           </Link>
         </div>
 
-        <div className="surface-panel scroll-stagger rounded-[0.85rem] px-5 py-2 sm:px-8 sm:py-3">
+        <div className="surface-panel scroll-stagger px-5 py-2 sm:px-8 sm:py-3">
           {faqs.map((item, index) => (
             <details
               key={item.question}
-              className="faq-item stagger-item border-b border-[#d8ddcd] py-5 last:border-b-0"
+              className="faq-item stagger-item border-b border-[#E2DBD0] py-5 last:border-b-0"
               open={index === 0}
             >
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-lg font-semibold text-[#20241d]">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 text-lg font-semibold text-[#241F1B]">
                 <span>{item.question}</span>
                 <span className="faq-toggle text-xl font-light" aria-hidden="true">+</span>
               </summary>
-              <p className="mt-3 max-w-2xl pe-12 text-base leading-relaxed text-slate-600">{item.answer}</p>
+              <p className="mt-3 max-w-2xl pe-12 text-base leading-relaxed text-[#4D4742]">{item.answer}</p>
             </details>
           ))}
         </div>

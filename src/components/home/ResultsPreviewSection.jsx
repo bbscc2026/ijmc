@@ -30,7 +30,7 @@ export default function ResultsPreviewSection() {
           <Link
             key={item.image}
             to="/gallery"
-            className="stagger-item group interactive-lift overflow-hidden rounded-[0.85rem] border border-[#d8ddcd] bg-white"
+            className="stagger-item group interactive-lift overflow-hidden border border-[#E2DBD0] bg-white"
           >
             <img
               src={item.image}
@@ -41,7 +41,7 @@ export default function ResultsPreviewSection() {
           </Link>
         ))}
       </div>
-      <p className="mt-4 text-sm text-slate-500">{t('results.disclaimer')}</p>
+      <p className="mt-4 text-sm text-[#6B635B]">{t('results.disclaimer')}</p>
     </section>
   )
 }
