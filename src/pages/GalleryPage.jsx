@@ -37,7 +37,7 @@ export default function GalleryPage() {
     <main className="page-shell flat-shell">
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <HeroBanner
-          image="/images/ijmc/clinic-green-wall.webp"
+          image="/images/ijmc/brand/lounge-chair.webp"
           breadcrumbs={[{ label: t('nav.gallery') }]}
           eyebrow={t('galleryPage.eyebrow')}
           title={t('galleryPage.title')}

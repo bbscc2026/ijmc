@@ -20,7 +20,7 @@ export default function HeroSection() {
       <div className="grid md:min-h-[560px] md:grid-cols-[1.05fr_1fr] lg:min-h-[620px]">
         <div className="relative h-[300px] overflow-hidden sm:h-[380px] md:order-2 md:h-auto">
           <img
-            src="/images/ijmc/clinic-reception.webp"
+            src="/images/ijmc/brand/reception-counter.webp"
             alt={t('about.gallery2')}
             className="hero-media absolute inset-0 h-full w-full object-cover"
           />

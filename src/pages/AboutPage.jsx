@@ -22,7 +22,7 @@ export default function AboutPage() {
     <main className="page-shell flat-shell">
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <HeroBanner
-          image="/images/ijmc/clinic-reception.webp"
+          image="/images/ijmc/brand/logo-wall.webp"
           breadcrumbs={[{ label: t('nav.about') }]}
           eyebrow={t('aboutPage.eyebrow')}
           title={t('aboutPage.title')}

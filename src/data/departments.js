@@ -10,7 +10,7 @@ export const departments = [
     slug: 'dentistry',
     name: 'Dentistry',
     category: 'dental',
-    image: '/images/ijmc/departments/dentistry.webp',
+    image: '/images/ijmc/brand/dental-tools.webp',
     summary: 'Dental treatments designed to keep your teeth and gums healthy for life.',
     intro: [
       'Dental treatments designed to keep your teeth and gums healthy for life. Our mission is to provide gentle, effective, and preventive care that helps every patient maintain a confident, beautiful smile.',
@@ -46,7 +46,7 @@ export const departments = [
     slug: 'orthodontics',
     name: 'Orthodontics',
     category: 'dental',
-    image: '/images/ijmc/departments/orthodontics.webp',
+    image: '/images/ijmc/brand/aligner.webp',
     summary: 'Correct misaligned teeth, bite problems, and jaw irregularities with braces and clear aligners.',
     intro: [
       'Our orthodontic treatments are designed to correct misaligned teeth, bite problems, and jaw irregularities — helping patients achieve both aesthetic and functional harmony.',
@@ -78,7 +78,7 @@ export const departments = [
     slug: 'veneers',
     name: 'Veneers',
     category: 'dental',
-    image: '/images/ijmc/departments/veneers.webp',
+    image: '/images/ijmc/brand/veneer.webp',
     summary: 'Porcelain and composite veneers that improve the color, shape, and alignment of your smile.',
     intro: [
       'Transform your smile with our high-quality porcelain or composite veneers. Veneers are thin, custom-made shells that cover the front surface of your teeth to improve color, shape, and alignment.',
@@ -133,7 +133,7 @@ export const departments = [
     slug: 'cosmetology-skin-care',
     name: 'Cosmetology & Skin Care',
     category: 'aesthetics',
-    image: '/images/ijmc/departments/cosmetology.webp',
+    image: '/images/ijmc/brand/skin-treatment.webp',
     summary: 'Medical-grade skincare and aesthetic treatments for healthy, radiant, youthful skin.',
     intro: [
       'Our Cosmetology & Skin Care department is dedicated to enhancing your natural beauty through advanced treatments, personalized care, and clinically proven technologies. We combine medical-grade skincare with aesthetic expertise to help you achieve healthy, radiant, and youthful-looking skin.',
@@ -173,7 +173,7 @@ export const departments = [
     slug: 'dermatology',
     name: 'Dermatology',
     category: 'aesthetics',
-    image: '/images/ijmc/departments/dermatology.webp',
+    image: '/images/ijmc/brand/skin-care-hands.webp',
     summary: 'Hair and skin treatments including PRP, stem cell therapy, Botox, fillers, and skin boosters.',
     intro: [
       'Our Dermatology Department offers advanced hair and skin treatments that restore health, radiance, and confidence — each planned around your skin type and goals.',

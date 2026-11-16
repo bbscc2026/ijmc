@@ -57,7 +57,7 @@ export default function Layout() {
           <div className={`transition-[padding] duration-300 ${isScrolled ? 'py-2' : 'py-2 md:py-4'}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <NavLink to="/" className="flex items-center">
-                <img src="/images/ijmc/logo-ijmc.png" alt={t('brand.name')} className="h-10 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[180px]" />
+                <img src="/images/ijmc/logo-ijmc-sage.png" alt={t('brand.name')} className="h-10 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[180px]" />
               </NavLink>
               <nav className="hidden items-center gap-1 text-[0.95rem] font-medium md:flex">
                 {links.map((link) =>
@@ -139,7 +139,7 @@ export default function Layout() {
         <div className={`fixed inset-0 z-40 bg-[#241F1B]/45 backdrop-blur-sm transition-opacity duration-300 md:hidden ${isDrawerOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`} onClick={() => setIsDrawerOpen(false)} />
         <aside className={`fixed end-0 top-0 z-50 h-dvh w-[84vw] max-w-[340px] overflow-y-auto border-s border-[#E2DBD0] bg-white px-5 py-5 transition-transform duration-300 md:hidden ${isDrawerOpen ? 'translate-x-0' : 'translate-x-full rtl:-translate-x-full'}`}>
           <div className="flex items-center justify-between gap-3">
-            <img src="/images/ijmc/logo-ijmc.png" alt={t('brand.name')} className="h-11 w-auto max-w-[170px] object-contain" />
+            <img src="/images/ijmc/logo-ijmc-sage.png" alt={t('brand.name')} className="h-11 w-auto max-w-[170px] object-contain" />
             <button
               type="button"
               aria-label={t('nav.closeMenu')}

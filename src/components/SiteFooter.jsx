@@ -27,8 +27,8 @@ export default function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_0.7fr_1fr_1.2fr] lg:gap-12 lg:px-8 lg:py-16">
         {/* Brand */}
         <div>
-          <Link to="/" className="inline-flex bg-white px-4 py-2.5">
-            <img src="/images/ijmc/logo-ijmc.png" alt={t('brand.name')} className="h-10 w-auto" />
+          <Link to="/" className="inline-flex">
+            <img src="/images/ijmc/logo-ijmc-paper.png" alt={t('brand.name')} className="h-12 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">{t('footer.about')}</p>
           <div className="mt-6 flex gap-2">

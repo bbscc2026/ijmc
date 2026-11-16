@@ -15,7 +15,7 @@ export default function SpecialistsPage() {
     <main className="page-shell flat-shell">
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <HeroBanner
-          image="/images/ijmc/clinic-lounge.webp"
+          image="/images/ijmc/brand/treatment-room.webp"
           breadcrumbs={[{ label: t('nav.specialists') }]}
           eyebrow={t('specialistsPage.eyebrow')}
           title={t('specialistsPage.title')}

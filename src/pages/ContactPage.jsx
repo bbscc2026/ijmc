@@ -80,7 +80,7 @@ export default function ContactPage() {
     <main className="page-shell flat-shell">
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <HeroBanner
-          image="/images/ijmc/clinic-exterior.webp"
+          image="/images/ijmc/brand/signboard.webp"
           breadcrumbs={[{ label: t('nav.contact') }]}
           eyebrow={t('contactPage.eyebrow')}
           title={t('contactPage.title')}
