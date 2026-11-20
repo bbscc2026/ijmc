@@ -43,7 +43,7 @@ export default function SpecialistsPage() {
                 <div className="flex flex-1 flex-col p-6">
                   <p className="brand-label text-[#5E6349]">{doctor.focus}</p>
                   <h2 className="mt-2 font-heading text-2xl text-[#241F1B]">
-                    <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5E6349]">{doctor.name}</Link>
+                    <Link to={`/specialists/${doctor.slug}`} className="inline-block py-2 transition hover:text-[#5E6349]">{doctor.name}</Link>
                   </h2>
                   <ul className="mt-4 grid gap-2 border-t border-[#E2DBD0] pt-4 text-[0.95rem] text-[#4D4742]">
                     {doctor.treatments.map((item) => (

@@ -215,7 +215,7 @@ export default function Layout() {
             >
               {t('cta.bookNow')}
             </a>
-            <a href={telLink(contactInfo.phonePrimary)} className="mt-3 block text-center text-sm font-semibold text-[#5E6349]" dir="ltr">
+            <a href={telLink(contactInfo.phonePrimary)} className="mt-2 flex min-h-11 items-center justify-center text-sm font-semibold text-[#5E6349]" dir="ltr">
               {contactInfo.phonePrimary}
             </a>
           </div>

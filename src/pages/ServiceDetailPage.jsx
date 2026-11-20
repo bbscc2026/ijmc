@@ -112,7 +112,7 @@ export default function ServiceDetailPage() {
                 <div className="p-4 sm:p-6">
                   <p className="brand-label text-[#5E6349]">{t('detail.askDoctor')}</p>
                   <h3 className="mt-1 font-heading text-xl text-[#241F1B] sm:mt-2 sm:text-2xl">
-                    <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5E6349]">{doctor.name}</Link>
+                    <Link to={`/specialists/${doctor.slug}`} className="inline-block py-2 transition hover:text-[#5E6349]">{doctor.name}</Link>
                   </h3>
                   <p className="text-sm text-[#4D4742]">{doctor.focus}</p>
                   <a
@@ -161,7 +161,7 @@ export default function ServiceDetailPage() {
                   </li>
                 ))}
               </ul>
-              <Link to="/contact" className="mt-5 inline-flex brand-label text-white/80 transition hover:text-white">
+              <Link to="/contact" className="mt-3 inline-flex min-h-11 items-center brand-label text-white/80 transition hover:text-white">
                 {t('detail.contactDetails')} <span className="dir-arrow ms-2" aria-hidden="true">&rarr;</span>
               </Link>
             </article>

@@ -92,7 +92,7 @@ export default function SpecialistsSection() {
                 <div className="surface-panel flex h-full flex-col justify-end p-5 sm:p-8">
                   <p className="brand-label text-[#5E6349]">{doctor.focus}</p>
                   <h3 className="mt-3 font-heading text-2xl leading-[1.15] text-[#241F1B] sm:text-3xl">
-                    <Link to={`/specialists/${doctor.slug}`} className="transition hover:text-[#5E6349]">{doctor.name}</Link>
+                    <Link to={`/specialists/${doctor.slug}`} className="inline-block py-2 transition hover:text-[#5E6349]">{doctor.name}</Link>
                   </h3>
                   <ul className="mt-4 grid gap-2 border-t border-[#E2DBD0] pt-4 text-[0.95rem] text-[#4D4742] sm:mt-6 sm:pt-5">
                     {doctor.treatments.map((item) => (

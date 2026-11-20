@@ -150,7 +150,7 @@ export default function HeroSection() {
                   </button>
                 ))}
               </div>
-              <span className="font-heading text-sm text-[#241F1B]" aria-hidden="true">
+              <span className="hidden font-heading text-sm text-[#241F1B] sm:inline" aria-hidden="true">
                 {String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </span>
               <div className="flex gap-1">

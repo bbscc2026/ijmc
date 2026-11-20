@@ -19,10 +19,10 @@ export default function TestimonialsSection() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2 sm:ms-auto sm:flex-col">
-            <a href={clinicReview.link} target="_blank" rel="noreferrer" className="brand-label text-[#5E6349] transition hover:text-[#241F1B]">
+            <a href={clinicReview.link} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center brand-label text-[#5E6349] transition hover:text-[#241F1B]">
               {t('cta.readReviews')} <span className="dir-arrow" aria-hidden="true">&rarr;</span>
             </a>
-            <a href={clinicReview.writeLink} target="_blank" rel="noreferrer" className="brand-label text-[#5E6349] transition hover:text-[#241F1B]">
+            <a href={clinicReview.writeLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center brand-label text-[#5E6349] transition hover:text-[#241F1B]">
               {t('cta.writeReview')} <span className="dir-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>

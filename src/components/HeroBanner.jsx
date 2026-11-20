@@ -15,12 +15,12 @@ export default function HeroBanner({ image, alt = '', eyebrow, title, subtitle, 
       <div className="flex flex-col justify-center bg-[#8D9270] p-6 sm:p-8 md:p-10 lg:p-12">
         {breadcrumbs && (
           <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-[#241F1B]/80">
-            <Link to="/" className="py-1 transition hover:text-[#241F1B]">{t('nav.home')}</Link>
+            <Link to="/" className="inline-block py-2.5 transition hover:text-[#241F1B]">{t('nav.home')}</Link>
             {breadcrumbs.map((crumb) => (
               <span key={crumb.label} className="flex items-center gap-2">
                 <span aria-hidden="true">/</span>
                 {crumb.to ? (
-                  <Link to={crumb.to} className="py-1 transition hover:text-[#241F1B]">{crumb.label}</Link>
+                  <Link to={crumb.to} className="inline-block py-2.5 transition hover:text-[#241F1B]">{crumb.label}</Link>
                 ) : (
                   <span className="text-[#241F1B]">{crumb.label}</span>
                 )}

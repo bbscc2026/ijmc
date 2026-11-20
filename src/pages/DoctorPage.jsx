@@ -22,9 +22,9 @@ export default function DoctorPage() {
     <main className="page-shell flat-shell">
       <section className="section-shell reveal overflow-hidden bg-transparent">
         <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#6B635B]">
-          <Link to="/" className="py-1 transition hover:text-[#5E6349]">{t('nav.home')}</Link>
+          <Link to="/" className="inline-block py-2.5 transition hover:text-[#5E6349]">{t('nav.home')}</Link>
           <span aria-hidden="true">/</span>
-          <Link to="/specialists" className="py-1 transition hover:text-[#5E6349]">{t('nav.specialists')}</Link>
+          <Link to="/specialists" className="inline-block py-2.5 transition hover:text-[#5E6349]">{t('nav.specialists')}</Link>
           <span aria-hidden="true">/</span>
           <span className="text-[#241F1B]">{doctor.name}</span>
         </nav>
