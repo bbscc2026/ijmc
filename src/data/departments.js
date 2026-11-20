@@ -110,7 +110,7 @@ export const departments = [
     slug: 'childrens-teeth',
     name: 'Children’s Dentistry',
     category: 'dental',
-    image: '/images/ijmc/brand/dentist-mirror.webp',
+    image: '/images/ijmc/photos/children-mirror.webp',
     summary: 'Gentle, specialised dental care that supports healthy teeth from an early age.',
     intro: [
       'Our child dental treatments are designed to support healthy teeth, proper bite development, and overall oral well-being from an early age. Our experienced pediatric dental team provides gentle, specialized care tailored to children’s unique needs, using advanced techniques and modern technology to ensure a comfortable experience.',
@@ -133,7 +133,7 @@ export const departments = [
     slug: 'cosmetology-skin-care',
     name: 'Cosmetology & Skin Care',
     category: 'aesthetics',
-    image: '/images/ijmc/brand/skin-treatment.webp',
+    image: '/images/ijmc/photos/skin-facial.webp',
     summary: 'Medical-grade skincare and aesthetic treatments for healthy, radiant, youthful skin.',
     intro: [
       'Our Cosmetology & Skin Care department is dedicated to enhancing your natural beauty through advanced treatments, personalized care, and clinically proven technologies. We combine medical-grade skincare with aesthetic expertise to help you achieve healthy, radiant, and youthful-looking skin.',
@@ -173,7 +173,7 @@ export const departments = [
     slug: 'dermatology',
     name: 'Dermatology',
     category: 'aesthetics',
-    image: '/images/ijmc/brand/skin-care-hands.webp',
+    image: '/images/ijmc/photos/dermatology-check.webp',
     summary: 'Hair and skin treatments including PRP, stem cell therapy, Botox, fillers, and skin boosters.',
     intro: [
       'Our Dermatology Department offers advanced hair and skin treatments that restore health, radiance, and confidence — each planned around your skin type and goals.',
@@ -200,7 +200,7 @@ export const departments = [
     slug: 'laser',
     name: 'Laser',
     category: 'aesthetics',
-    image: '/images/ijmc/departments/laser.webp',
+    image: '/images/ijmc/photos/laser-treatment.webp',
     summary: 'Safe, effective laser treatments for hair removal, tattoo removal, and skin rejuvenation.',
     intro: [
       'At our clinic, we combine medical expertise with advanced laser technology to deliver safe, effective, and personalized laser treatments for both therapeutic and cosmetic purposes. Each procedure is performed under professional supervision to ensure the highest standards of care and visible, lasting results.',

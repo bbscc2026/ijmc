@@ -11,6 +11,7 @@ import HowItWorksSection from '../components/home/HowItWorksSection'
 import PhilosophySection from '../components/home/PhilosophySection'
 import ResultsPreviewSection from '../components/home/ResultsPreviewSection'
 import ServicesSection from '../components/home/ServicesSection'
+import SmileSkinSection from '../components/home/SmileSkinSection'
 import TestimonialsSection from '../components/home/TestimonialsSection'
 import usePageTitle from '../hooks/usePageTitle'
 
@@ -111,6 +112,7 @@ export default function HomePage() {
       <ServicesSection />
       <AboutSection />
       <DoctorIntroSection />
+      <SmileSkinSection />
       <PhilosophySection />
       <ResultsPreviewSection />
       <Suspense fallback={<div className="min-h-[480px]" />}>

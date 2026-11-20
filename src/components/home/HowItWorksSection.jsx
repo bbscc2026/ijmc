@@ -47,10 +47,10 @@ export default function HowItWorksSection() {
 
         <div className="relative h-72 overflow-hidden sm:h-96 lg:h-auto">
           <img
-            src="/images/ijmc/brand/dentist-loupes.webp"
+            src="/images/ijmc/photos/patient-smile.webp"
             alt={t('how.photoAlt')}
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
+            className="absolute inset-0 h-full w-full object-cover object-[48%_40%]"
           />
         </div>
       </div>

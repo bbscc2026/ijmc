@@ -436,9 +436,61 @@ body {
   html[lang='ar'] h3 {
     line-height: 1.35;
   }
+
+  /* Hero slider: photos cross-fade with a slow settle; copy fades up; progress line fills */
+  .hero-slide-img {
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 900ms ease, transform 7s linear;
+  }
+
+  .hero-slide-img.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hero-slide-copy > p,
+  .hero-slide-copy > .dot-line {
+    animation: heroFadeUp 700ms var(--ease-out) both;
+  }
+
+  .hero-slide-copy > .dot-line {
+    animation-delay: 260ms;
+  }
+
+  .hero-slide-copy > p:last-child {
+    animation-delay: 360ms;
+  }
+
+  .hero-progress {
+    width: 0;
+    animation: heroProgress var(--hero-ms, 6500ms) linear forwards;
+  }
+
+  .hero-progress.is-static {
+    width: 100%;
+    animation: none;
+  }
 }
 
 /* ---------- Keyframes ---------- */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroProgress {
+  to {
+    width: 100%;
+  }
+}
+
 @keyframes sectionEntrance {
   to {
     opacity: 1;
