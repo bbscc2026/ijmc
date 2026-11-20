@@ -55,6 +55,17 @@ export const specialistsAr = {
     focus: 'الطب التجميلي',
     treatments: ['علاج الشعر', 'علاج البشرة', 'حقن تجديد البشرة', 'تقشير البشرة'],
   },
+  // TODO: fill in the Arabic name, position and treatments for the new team members.
+  'team-member-1': {
+    name: 'الاسم',
+    focus: 'المسمى الوظيفي',
+    treatments: [],
+  },
+  'team-member-2': {
+    name: 'الاسم',
+    focus: 'المسمى الوظيفي',
+    treatments: [],
+  },
 }
 
 export const treatmentHighlightsAr = [

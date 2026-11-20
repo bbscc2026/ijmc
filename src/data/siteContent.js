@@ -117,6 +117,22 @@ export const specialists = [
     image: '/images/ijmc/doctor-raghad.webp',
     treatments: ['Hair treatment', 'Skin treatment', 'Skin rejuvenation injections', 'Peels'],
   },
+  // TODO: new team members from the 2025 photoshoot. Fill in name, focus (position) and treatments,
+  // then update the Arabic entry in src/i18n/ar/content.js (same slug). Slug can be renamed too.
+  {
+    slug: 'team-member-1',
+    name: 'Name',
+    focus: 'Position',
+    image: '/images/ijmc/doctor-team-member-1.webp',
+    treatments: [],
+  },
+  {
+    slug: 'team-member-2',
+    name: 'Name',
+    focus: 'Position',
+    image: '/images/ijmc/doctor-team-member-2.webp',
+    treatments: [],
+  },
 ]
 
 export const socialLinks = [
