@@ -7,6 +7,7 @@ import DepartmentTicker from '../components/home/DepartmentTicker'
 import DoctorIntroSection from '../components/home/DoctorIntroSection'
 import FaqSection from '../components/home/FaqSection'
 import HeroSection from '../components/home/HeroSection'
+import HowItWorksSection from '../components/home/HowItWorksSection'
 import PhilosophySection from '../components/home/PhilosophySection'
 import ResultsPreviewSection from '../components/home/ResultsPreviewSection'
 import ServicesSection from '../components/home/ServicesSection'
@@ -106,6 +107,7 @@ export default function HomePage() {
     <main ref={pageRef} className="page-shell home-shell">
       <HeroSection />
       <DepartmentTicker />
+      <HowItWorksSection />
       <ServicesSection />
       <AboutSection />
       <DoctorIntroSection />

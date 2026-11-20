@@ -47,7 +47,7 @@ export default function ServicesPage() {
                           src={department.image}
                           alt={department.name}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                          className="h-full w-full object-cover object-[50%_30%] transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                         />
                       </div>
                       <div className="flex flex-1 flex-col p-6">

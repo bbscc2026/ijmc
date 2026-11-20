@@ -10,7 +10,7 @@ export const departments = [
     slug: 'dentistry',
     name: 'Dentistry',
     category: 'dental',
-    image: '/images/ijmc/brand/dental-tools.webp',
+    image: '/images/ijmc/brand/dentist-loupes.webp',
     summary: 'Dental treatments designed to keep your teeth and gums healthy for life.',
     intro: [
       'Dental treatments designed to keep your teeth and gums healthy for life. Our mission is to provide gentle, effective, and preventive care that helps every patient maintain a confident, beautiful smile.',
@@ -78,7 +78,7 @@ export const departments = [
     slug: 'veneers',
     name: 'Veneers',
     category: 'dental',
-    image: '/images/ijmc/brand/veneer.webp',
+    image: '/images/ijmc/brand/veneer-shade-guide.webp',
     summary: 'Porcelain and composite veneers that improve the color, shape, and alignment of your smile.',
     intro: [
       'Transform your smile with our high-quality porcelain or composite veneers. Veneers are thin, custom-made shells that cover the front surface of your teeth to improve color, shape, and alignment.',
@@ -110,7 +110,7 @@ export const departments = [
     slug: 'childrens-teeth',
     name: 'Children’s Dentistry',
     category: 'dental',
-    image: '/images/ijmc/departments/childrens-teeth.webp',
+    image: '/images/ijmc/brand/dentist-mirror.webp',
     summary: 'Gentle, specialised dental care that supports healthy teeth from an early age.',
     intro: [
       'Our child dental treatments are designed to support healthy teeth, proper bite development, and overall oral well-being from an early age. Our experienced pediatric dental team provides gentle, specialized care tailored to children’s unique needs, using advanced techniques and modern technology to ensure a comfortable experience.',
